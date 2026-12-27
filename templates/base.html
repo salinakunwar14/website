@@ -7,7 +7,7 @@
   <title>{% block title %}Saha Sansar | Healthcare Communications{% endblock %}</title>
   <meta name="description" content="{% block description %}Saha Sansar is a creative healthcare marketing and communications agency in Pokhara, Nepal. We help hospitals, labs, clinics, and healthcare professionals build trust online.{% endblock %}">
   <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
-  <meta name="theme-color" content="#1E3A0E">
+  <meta name="theme-color" content="#0B3A63">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Saha Sansar">
@@ -24,54 +24,53 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}?v=20261236">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
 
-  <header id="site-header" class="site-header sticky top-0 z-50 border-b border-line bg-paper/95">
-    <div class="page-wrap flex h-20 items-center justify-between">
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-line bg-white/95 backdrop-blur-md">
+    <div class="page-wrap header-inner flex items-center justify-between">
       <a href="{% url 'home' %}" class="flex shrink-0 items-center gap-3" aria-label="Saha Sansar home">
         <img src="{% static 'images/logo.jpeg' %}" alt="" width="128" height="128" class="h-12 w-12 object-contain sm:h-14 sm:w-14">
-        <span class="font-heading text-xl font-semibold leading-none tracking-tight text-forest sm:text-2xl">SAHA SANSAR</span>
+        <span class="font-heading text-xl font-semibold leading-none text-brand sm:text-2xl">SAHA SANSAR</span>
       </a>
       <nav class="hidden items-center gap-8 whitespace-nowrap text-base font-medium text-body md:flex lg:gap-10" aria-label="Main">
-        <a href="{% url 'home' %}" class="nav-link transition-colors hover:text-forest"{% if request.resolver_match.url_name == 'home' %} aria-current="page"{% endif %}>Home</a>
-        <a href="{% url 'services' %}" class="nav-link transition-colors hover:text-forest"{% if request.resolver_match.url_name == 'services' %} aria-current="page"{% endif %}>Services</a>
-        <a href="{% url 'packages' %}" class="nav-link transition-colors hover:text-forest"{% if request.resolver_match.url_name == 'packages' %} aria-current="page"{% endif %}>Packages</a>
-        <a href="{% url 'home' %}#contact" class="btn btn-primary ml-2 px-6 py-2.5 text-sm">Get in Touch</a>
+        <a href="{% url 'home' %}" class="nav-link transition-colors hover:text-brand"{% if request.resolver_match.url_name == 'home' %} aria-current="page"{% endif %}>Home</a>
+        <a href="{% url 'services' %}" class="nav-link transition-colors hover:text-brand"{% if request.resolver_match.url_name == 'services' %} aria-current="page"{% endif %}>Services</a>
+        <a href="{% url 'packages' %}" class="nav-link transition-colors hover:text-brand"{% if request.resolver_match.url_name == 'packages' %} aria-current="page"{% endif %}>Packages</a>
+        <a href="{% url 'home' %}#contact" class="btn btn-primary ml-2 px-6 py-2.5 text-sm">Book a free call</a>
       </nav>
-      <button id="mobile-menu-btn" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-btn border border-line text-forest hover:bg-mint md:hidden" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+      <button id="mobile-menu-btn" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-btn border border-line text-brand hover:bg-mist md:hidden" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
         <svg id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
         <svg id="menu-icon-close" xmlns="http://www.w3.org/2000/svg" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
-    <div id="mobile-menu" class="hidden border-t border-line bg-paper md:hidden">
+    <div id="mobile-menu" class="hidden border-t border-line bg-white md:hidden">
       <nav class="flex flex-col gap-1 px-5 py-4 text-base font-medium text-body" aria-label="Mobile">
-        <a href="{% url 'home' %}" class="mobile-nav-link rounded-field px-3 py-2.5 hover:bg-mint hover:text-forest">Home</a>
-        <a href="{% url 'services' %}" class="mobile-nav-link rounded-field px-3 py-2.5 hover:bg-mint hover:text-forest">Services</a>
-        <a href="{% url 'packages' %}" class="mobile-nav-link rounded-field px-3 py-2.5 hover:bg-mint hover:text-forest">Packages</a>
-        <a href="{% url 'home' %}#contact" class="mobile-nav-link btn btn-primary mt-2">Get in Touch</a>
+        <a href="{% url 'home' %}" class="mobile-nav-link rounded-field px-3 py-2.5 hover:bg-mist hover:text-brand">Home</a>
+        <a href="{% url 'services' %}" class="mobile-nav-link rounded-field px-3 py-2.5 hover:bg-mist hover:text-brand">Services</a>
+        <a href="{% url 'packages' %}" class="mobile-nav-link rounded-field px-3 py-2.5 hover:bg-mist hover:text-brand">Packages</a>
+        <a href="{% url 'home' %}#contact" class="mobile-nav-link btn btn-primary mt-2">Book a free call</a>
       </nav>
     </div>
   </header>
 
-  <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+  <main id="main" tabindex="-1" class="pt-20">{% block content %}{% endblock %}</main>
 
-  <footer class="on-dark mt-16 bg-forest text-on-forest">
+  <footer class="on-dark mt-16 bg-brand text-on-brand">
     <div class="page-wrap grid gap-10 pb-10 pt-14 md:grid-cols-12">
       <div class="md:col-span-4">
         <a href="{% url 'home' %}" class="inline-flex items-center gap-3" aria-label="Saha Sansar home">
           <img src="{% static 'images/logo.jpeg' %}" alt="" width="128" height="128" loading="lazy" class="h-16 w-16 rounded-full bg-white object-contain p-1">
-          <span class="font-heading text-xl font-semibold leading-none tracking-tight text-white sm:text-2xl">SAHA SANSAR</span>
+          <span class="font-heading text-xl font-semibold leading-none text-white sm:text-2xl">SAHA SANSAR</span>
         </a>
-        <p class="type-small mt-4 max-w-sm text-on-forest-soft">A Pokhara-based healthcare communications agency helping hospitals, laboratories, clinics, and healthcare professionals build trust online.</p>
-        <p class="hand mt-3 text-2xl text-caution">Made with care in Pokhara.</p>
+        <p class="type-small mt-4 max-w-sm text-on-brand">A Pokhara-based healthcare communications agency helping hospitals, laboratories, clinics, and healthcare professionals build trust online.</p>
       </div>
       <div class="md:col-span-2">
-        <h3 class="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-white">Explore</h3>
-        <ul class="space-y-2.5 text-sm text-on-forest-soft">
+        <h3 class="mb-4 text-sm font-semibold text-white">Explore</h3>
+        <ul class="space-y-2.5 text-sm text-on-brand">
           <li><a href="{% url 'home' %}" class="footer-link">Home</a></li>
           <li><a href="{% url 'home' %}#about" class="footer-link">About us</a></li>
           <li><a href="{% url 'home' %}#why" class="footer-link">Why Saha Sansar</a></li>
@@ -80,8 +79,8 @@
         </ul>
       </div>
       <div class="md:col-span-2">
-        <h3 class="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-white">Services</h3>
-        <ul class="space-y-2.5 text-sm text-on-forest-soft">
+        <h3 class="mb-4 text-sm font-semibold text-white">Services</h3>
+        <ul class="space-y-2.5 text-sm text-on-brand">
           <li><a href="{% url 'services' %}" class="footer-link">All services</a></li>
           <li><a href="{% url 'packages' %}" class="footer-link">Packages</a></li>
           <li><a href="{% url 'home' %}#ethics" class="footer-link">Healthcare responsibility</a></li>
@@ -89,33 +88,33 @@
         </ul>
       </div>
       <div class="md:col-span-4">
-        <h3 class="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-white">Contact</h3>
-        <ul class="space-y-3 text-sm text-on-forest-soft">
+        <h3 class="mb-4 text-sm font-semibold text-white">Contact</h3>
+        <ul class="space-y-3 text-sm text-on-brand">
           <li class="flex items-start gap-3">
-            <svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 flex-shrink-0 text-caution" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 flex-shrink-0 text-lime" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
             <a href="mailto:sahasansar4u@gmail.com" class="footer-link underline decoration-white/25 hover:decoration-white">sahasansar4u@gmail.com</a>
           </li>
           <li class="flex items-start gap-3">
-            <svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 flex-shrink-0 text-caution" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
-            <span>Bhadrakali Chowk, Pokhara-13,<br>Gandaki Province, Nepal</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 flex-shrink-0 text-lime" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
+            <span>Bhadrakali Chowk, Pokhara-<span class="num">13</span>,<br>Gandaki Province, Nepal</span>
           </li>
           <li class="flex items-start gap-3">
-            <svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 flex-shrink-0 text-caution" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
-            <span>Sunday &ndash; Friday, 10:00 AM &ndash; 6:00 PM</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 flex-shrink-0 text-lime" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+            <span>Sunday &ndash; Friday, <span class="num">10:00</span> AM &ndash; <span class="num">6:00</span> PM</span>
           </li>
         </ul>
       </div>
     </div>
     <div class="border-t border-white/10">
-      <div class="page-wrap flex flex-col justify-between gap-2 py-5 text-xs text-on-forest-mute md:flex-row">
-        <span>&copy; {% now "Y" %} Saha Sansar. All rights reserved.</span>
+      <div class="page-wrap flex flex-col justify-between gap-2 py-5 text-xs text-white/90 md:flex-row">
+        <span>&copy; <span class="num">{% now "Y" %}</span> Saha Sansar. All rights reserved.</span>
         <span>We do not provide diagnosis, treatment, or emergency medical services.</span>
       </div>
     </div>
   </footer>
 
-  <button id="back-to-top" type="button" aria-label="Back to top" class="back-to-top fixed bottom-6 right-6 z-50 flex h-11 w-11 translate-y-2 items-center justify-center rounded-btn bg-forest text-white opacity-0 shadow-raised pointer-events-none">
-    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+  <button id="back-to-top" type="button" aria-label="Back to top" class="back-to-top fixed bottom-6 right-6 z-50 flex h-10 w-10 items-center justify-center rounded-btn border border-line bg-white text-body opacity-0 pointer-events-none">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
   </button>
 
   <script>
@@ -126,33 +125,28 @@
       const openIcon = document.getElementById('menu-icon-open');
       const closeIcon = document.getElementById('menu-icon-close');
       const backToTop = document.getElementById('back-to-top');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      let menuOpen = false;
-      function onScroll() {
-        const scrolled = window.scrollY > 10 && !menuOpen;
-        header.classList.toggle('is-scrolled', scrolled);
+      function updateOnScroll() {
+        header.classList.toggle('is-scrolled', window.scrollY > 10);
         const showTop = window.scrollY > 500;
         backToTop.classList.toggle('opacity-0', !showTop);
         backToTop.classList.toggle('pointer-events-none', !showTop);
-        backToTop.classList.toggle('translate-y-2', !showTop);
       }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
+
+      window.addEventListener('scroll', updateOnScroll, { passive: true });
+      updateOnScroll();
 
       menuBtn.addEventListener('click', function () {
         const isOpen = !mobileMenu.classList.contains('hidden');
-        menuOpen = !isOpen;
-        header.classList.toggle('is-scrolled', window.scrollY > 10 && !menuOpen);
-        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('hidden', isOpen);
         menuBtn.setAttribute('aria-expanded', String(!isOpen));
-        openIcon.classList.toggle('hidden');
-        closeIcon.classList.toggle('hidden');
+        openIcon.classList.toggle('hidden', !isOpen);
+        closeIcon.classList.toggle('hidden', isOpen);
       });
 
       document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
         link.addEventListener('click', function () {
-          menuOpen = false;
-          header.classList.toggle('is-scrolled', window.scrollY > 10);
           mobileMenu.classList.add('hidden');
           menuBtn.setAttribute('aria-expanded', 'false');
           openIcon.classList.remove('hidden');
@@ -161,24 +155,8 @@
       });
 
       backToTop.addEventListener('click', function () {
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
       });
-
-      const revealEls = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              io.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-        revealEls.forEach(function (el) { io.observe(el); });
-      } else {
-        revealEls.forEach(function (el) { el.classList.add('visible'); });
-      }
     })();
   </script>
 </body>

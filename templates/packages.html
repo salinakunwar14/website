@@ -8,19 +8,18 @@
 
 {% block content %}
 
-<section class="border-b border-line">
+<section class="on-dark bg-brand-deep">
   <div class="page-wrap py-14 md:py-20">
-    <nav aria-label="Breadcrumb" class="mb-6">
-      <ol class="flex items-center gap-2 text-sm text-muted">
-        <li><a href="{% url 'home' %}" class="underline decoration-line underline-offset-4 transition-colors hover:text-accent">Home</a></li>
+    <nav aria-label="Breadcrumb" class="mb-8">
+      <ol class="flex items-center gap-2 text-sm text-white/75">
+        <li><a href="{% url 'home' %}" class="transition-colors hover:text-lime">Home</a></li>
         <li aria-hidden="true">/</li>
-        <li aria-current="page" class="text-body">Packages</li>
+        <li aria-current="page" class="text-white/90">Packages</li>
       </ol>
     </nav>
-    <div class="reveal max-w-4xl">
-      <p class="hand mb-2 text-2xl text-accent">Start small, grow steadily.</p>
-      <h1 class="type-display text-forest">Simple packages, <span class="scribble">shaped around you</span></h1>
-      <p class="type-lead mt-5 max-w-2xl text-body">
+    <div class="max-w-4xl">
+      <h1 class="type-display text-[#F7F5F0]">Simple packages, shaped around you</h1>
+      <p class="type-lead mt-6 max-w-2xl text-white/90">
         Every healthcare organization is different. These three starting points show what we usually cover. Final pricing is coming soon, and we&rsquo;ll shape the scope, deliverables, and timeline around what you actually need.
       </p>
     </div>
@@ -28,42 +27,36 @@
 </section>
 
 <section class="section-pad page-wrap">
-  <div class="grid gap-6 md:grid-cols-3 md:items-stretch">
+  <div class="grid gap-10 md:grid-cols-3 md:gap-8">
     {% for pkg in packages %}
-    <div class="reveal {% if pkg.featured %}on-dark{% endif %}">
-      <div class="card flex h-full flex-col p-7 {% if pkg.featured %}border-transparent bg-forest shadow-raised md:-translate-y-3{% endif %}">
-        {% if pkg.featured and pkg.note %}
-        <p class="hand mb-2 text-2xl text-caution">{{ pkg.note }}</p>
-        {% endif %}
-        <h2 class="type-h3 {% if pkg.featured %}text-white{% else %}text-forest{% endif %}">{{ pkg.name }}</h2>
-        <p class="type-small mt-2 {% if pkg.featured %}text-on-forest-soft{% else %}text-body{% endif %}">{{ pkg.description }}</p>
-        <ul class="mt-5 flex-1 space-y-3 border-t pt-5 {% if pkg.featured %}border-white/15{% else %}border-line{% endif %}">
-          {% for item in pkg.items.all %}
-          <li class="flex items-start gap-3 text-sm {% if pkg.featured %}text-white/90{% else %}text-body{% endif %}">
-            <svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 flex-shrink-0 {% if pkg.featured %}text-caution{% else %}text-accent{% endif %}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
-            <span>{{ item.text }}</span>
-          </li>
-          {% endfor %}
-        </ul>
-        <p class="mt-6 border-t pt-4 text-sm font-semibold {% if pkg.featured %}border-white/15 text-caution{% else %}border-line text-forest{% endif %}">{{ pkg.price_note }}</p>
-      </div>
+    <div class="border-t-2 pt-6 {% if pkg.featured %}border-brand{% else %}border-line{% endif %}">
+      {% if pkg.featured and pkg.note %}
+      <p class="mb-1 text-sm font-semibold text-muted">{{ pkg.note }}</p>
+      {% endif %}
+      <h2 class="type-h3 text-brand-deep">{{ pkg.name }}</h2>
+      <p class="type-small mt-2 text-body">{{ pkg.description }}</p>
+      <ul class="mt-5 list-disc space-y-2 border-t border-line pl-5 pt-4 text-sm text-body">
+        {% for item in pkg.items.all %}
+        <li>{{ item.text }}</li>
+        {% endfor %}
+      </ul>
+      <p class="mt-5 border-t border-line pt-3 text-sm font-semibold text-brand-deep">{{ pkg.price_note }}</p>
     </div>
     {% endfor %}
   </div>
 
-  <div class="reveal mt-16 grid items-center gap-8 border-t-2 border-dashed border-[#BFD3B0] pt-10 md:grid-cols-12">
+  <div class="mt-14 grid items-center gap-6 border-t border-line pt-10 md:grid-cols-12">
     <div class="md:col-span-8">
-      <h2 class="type-h2 text-forest">Need something shaped for your team?</h2>
-      <p class="type-lead mt-3 max-w-2xl text-body">Tell us what you need and we will shape a plan around your team, your goals, and the pace you&rsquo;re comfortable with.</p>
+      <h2 class="type-h2 text-brand-deep">Need something shaped for your team?</h2>
+      <p class="type-lead mt-4 max-w-2xl text-body">Tell us what you need and we will shape a plan around your team, your goals, and the pace you&rsquo;re comfortable with.</p>
     </div>
     <div class="md:col-span-4 md:justify-self-end">
-      <a href="{% url 'home' %}#contact" class="btn btn-primary whitespace-nowrap">Tell us what you need</a>
-      <p class="hand mt-3 text-2xl text-accent md:text-right">We&rsquo;ll shape it with you.</p>
+      <a href="{% url 'home' %}#contact" class="btn btn-primary">Book a free call</a>
     </div>
   </div>
 
-  <div class="reveal mt-10 border-l-2 border-dashed border-[#BFD3B0] pl-5">
-    <p class="type-small text-body"><span class="font-semibold text-forest">Note:</span> Advertising budgets are handled separately and transparently. Final pricing depends on scope, channels, and deliverables agreed in writing.</p>
+  <div class="mt-10 border-t border-line pt-5">
+    <p class="type-small text-body"><span class="font-semibold text-brand-deep">Note:</span> Advertising budgets are handled separately and transparently. Final pricing depends on scope, channels, and deliverables agreed in writing.</p>
   </div>
 </section>
 

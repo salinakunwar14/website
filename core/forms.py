@@ -2,6 +2,35 @@ from django import forms
 
 from .models import Enquiry, OrganizationType
 
+FIELD_MESSAGES = {
+    'org': {
+        'required': 'Please enter the name of your hospital, clinic, or organization.',
+        'max_length': 'Please keep the organization name under 120 characters.',
+    },
+    'org_type': {
+        'required': 'Please choose your organization type from the list.',
+    },
+    'name': {
+        'required': 'Please enter your name.',
+        'max_length': 'Please keep your name under 120 characters.',
+    },
+    'email': {
+        'required': 'Please enter your email address.',
+        'invalid': 'That email address is not valid. Check it and try again.',
+        'max_length': 'That email address is too long. Please use a shorter one.',
+    },
+    'phone': {
+        'invalid': 'That phone number is not valid. Use digits, spaces, or a plus sign.',
+        'max_length': 'That phone number is too long. Please use a shorter one.',
+    },
+    'service': {
+        'max_length': 'Please keep the service name under 160 characters.',
+    },
+    'message': {
+        'required': 'Please write a short message about what you need.',
+    },
+}
+
 
 class EnquiryForm(forms.ModelForm):
     # Honeypot: real users never fill this hidden field.
@@ -57,6 +86,10 @@ class EnquiryForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         self.fields['org_type'].required = True
         self.fields['org_type'].queryset = OrganizationType.objects.filter(is_active=True)
+        for name, messages in FIELD_MESSAGES.items():
+            field = self.fields.get(name)
+            if field is not None:
+                field.error_messages.update(messages)
         if self.is_bound:
             for name in self.errors:
                 field = self.fields.get(name)

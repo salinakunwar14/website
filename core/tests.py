@@ -74,9 +74,9 @@ class EnquiryFormTests(TestCase):
         response = self.post(name='', email='not-an-email')
         self.assertEqual(response.status_code, 200)
         self.assertEqual(Enquiry.objects.count(), 0)
-        self.assertContains(response, 'Please check the fields below')
-        self.assertContains(response, 'This field is required.')
-        self.assertContains(response, 'Enter a valid email address.')
+        self.assertContains(response, 'Some details need your attention')
+        self.assertContains(response, 'Please enter your name.')
+        self.assertContains(response, 'That email address is not valid. Check it and try again.')
         self.assertContains(response, 'value="Pokhara Care Clinic"')
         self.assertContains(response, 'aria-invalid="true"')
 

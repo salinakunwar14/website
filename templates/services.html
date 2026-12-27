@@ -8,19 +8,18 @@
 
 {% block content %}
 
-<section class="border-b border-line">
+<section class="on-dark bg-brand-deep">
   <div class="page-wrap py-14 md:py-20">
-    <nav aria-label="Breadcrumb" class="mb-6">
-      <ol class="flex items-center gap-2 text-sm text-muted">
-        <li><a href="{% url 'home' %}" class="underline decoration-line underline-offset-4 transition-colors hover:text-accent">Home</a></li>
+    <nav aria-label="Breadcrumb" class="mb-8">
+      <ol class="flex items-center gap-2 text-sm text-white/75">
+        <li><a href="{% url 'home' %}" class="transition-colors hover:text-lime">Home</a></li>
         <li aria-hidden="true">/</li>
-        <li aria-current="page" class="text-body">Services</li>
+        <li aria-current="page" class="text-white/90">Services</li>
       </ol>
     </nav>
-    <div class="reveal max-w-4xl">
-      <p class="hand mb-2 text-2xl text-accent">One team for the whole picture.</p>
-      <h1 class="type-display text-forest">Digital support built for <span class="scribble">healthcare teams</span></h1>
-      <p class="type-lead mt-5 max-w-2xl text-body">
+    <div class="max-w-4xl">
+      <h1 class="type-display text-[#F7F5F0]">Digital support built for healthcare teams</h1>
+      <p class="type-lead mt-6 max-w-2xl text-white/90">
         We help hospitals, laboratories, clinics, and healthcare professionals communicate clearly online. Every service is planned with care, reviewed with you, and delivered with a clear scope.
       </p>
     </div>
@@ -28,28 +27,22 @@
 </section>
 
 <section class="section-pad page-wrap">
-  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+  <div class="divide-y divide-line border-y border-line">
     {% for service in services %}
-    <div class="reveal {% if forloop.counter == 2 or forloop.counter == 5 or forloop.counter == 8 %}lg:mt-12{% endif %}">
-      <div class="card card-hover h-full p-6">
-        <div class="flex items-start justify-between gap-4">
-          <h2 class="font-heading text-xl font-semibold leading-snug text-forest">{{ service.title }}</h2>
-          <span class="font-heading text-3xl font-semibold leading-none text-accent/30" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
-        </div>
-        <p class="type-small mt-3 text-body">{{ service.description }}</p>
-      </div>
+    <div class="row-link grid gap-2 py-5 md:grid-cols-12 md:gap-8">
+      <h2 class="row-label font-heading text-lg font-semibold text-[#2A4A66] md:col-span-4">{{ service.title }}</h2>
+      <p class="type-small max-w-2xl text-body md:col-span-8">{{ service.description }}</p>
     </div>
     {% endfor %}
   </div>
 
-  <div class="reveal mt-16 grid items-center gap-8 border-t-2 border-dashed border-[#BFD3B0] pt-10 md:grid-cols-12">
+  <div class="mt-14 grid items-center gap-6 border-t border-line pt-10 md:grid-cols-12">
     <div class="md:col-span-8">
-      <h2 class="type-h2 text-forest">Not sure what you need?</h2>
-      <p class="type-lead mt-3 max-w-2xl text-body">We can start with a conversation and recommend the right mix of services for your goals.</p>
+      <h2 class="type-h2 text-brand-deep">Not sure what you need?</h2>
+      <p class="type-lead mt-4 max-w-2xl text-body">We can start with a conversation and recommend the right mix of services for your goals.</p>
     </div>
     <div class="md:col-span-4 md:justify-self-end">
-      <a href="{% url 'home' %}#contact" class="btn btn-primary whitespace-nowrap">Book a free call</a>
-      <p class="hand mt-3 text-2xl text-accent md:text-right">A simple hello is enough.</p>
+      <a href="{% url 'home' %}#contact" class="btn btn-primary">Book a free call</a>
     </div>
   </div>
 </section>
