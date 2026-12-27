@@ -90,10 +90,10 @@ TEAM_ROLES = [
 ]
 
 PROCESS_STEPS = [
-    ('Listen', 'We learn about your goals, services, and the community you serve.'),
-    ('Assess', 'We review your current digital presence and identify practical gaps.'),
-    ('Create & approve', 'We plan, create, get your approval, and publish responsibly.'),
-    ('Measure & improve', 'We track results monthly and refine what matters most.'),
+    ('Listen', 'We learn your goals, services, and community.'),
+    ('Assess', 'We review your digital presence and gaps.'),
+    ('Create & approve', 'We plan, create, and publish with your approval.'),
+    ('Measure & improve', 'We track results and refine what matters.'),
 ]
 
 FAQS = [
