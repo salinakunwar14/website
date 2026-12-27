@@ -99,27 +99,27 @@ PROCESS_STEPS = [
 FAQS = [
     (
         'What is Saha Sansar?',
-        'Saha Sansar is a Pokhara-based creative communications agency for healthcare. We help hospitals, labs, clinics, and healthcare professionals share clear, trustworthy information online.',
+        'Pokhara-based healthcare communications agency. We help hospitals, labs, clinics, and doctors share clear, trustworthy information online.',
     ),
     (
         'Are you a hospital or a clinic?',
-        'No. We\u2019re not a medical provider. We don\u2019t offer diagnosis, treatment, or emergency services\u2014we handle marketing and communication for healthcare teams.',
+        'No. We are not a medical provider. We handle marketing and communication for healthcare teams.',
     ),
     (
         'Who do you work with?',
-        'Hospitals, diagnostic laboratories, clinics, and individual healthcare professionals who want a clear, professional presence online.',
+        'Hospitals, labs, clinics, and healthcare professionals building a professional online presence.',
     ),
     (
         'How do you handle medical information?',
-        'Carefully. Clinical claims and health-education content are reviewed by a qualified healthcare professional, and everything is shared only after your approval.',
+        'Clinical claims are reviewed by a qualified professional. Nothing goes live without your approval.',
     ),
     (
         'How do we get started?',
-        'Book a free call or get in touch below. We\u2019ll learn about your goals, suggest a clear next step, and agree on scope before any work begins.',
+        'Book a free call or contact us. We learn your goals and agree on scope before work starts.',
     ),
     (
         'How much does it cost?',
-        'Pricing depends on scope, channels, and deliverables. We share a clear written quote before work starts. Advertising budgets are handled separately and transparently.',
+        'Depends on scope, channels, and deliverables. Clear written quote before work. Ad budgets handled separately.',
     ),
 ]
 
