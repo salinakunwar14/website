@@ -1,162 +1,145 @@
 {% extends 'base.html' %}
 {% load static %}
+{% block title %}Saha Sansar | Healthcare Communications in Pokhara{% endblock %}
+{% block description %}Saha Sansar is a healthcare communications agency in Pokhara, Nepal. Clinically reviewed content, branding, websites and reporting for hospitals, labs, clinics and doctors.{% endblock %}
+{% block og_title %}Saha Sansar | Healthcare Communications in Pokhara{% endblock %}
+{% block og_description %}Clinically reviewed content, branding, websites and reporting for hospitals, labs, clinics and doctors.{% endblock %}
+{% block twitter_title %}Saha Sansar | Healthcare Communications in Pokhara{% endblock %}
+{% block twitter_description %}Clinically reviewed content, branding, websites and reporting for hospitals, labs, clinics and doctors.{% endblock %}
+
 {% block content %}
 
-<section id="home" class="relative overflow-hidden section-full border-b border-brand-line">
-  <div class="absolute inset-0" aria-hidden="true">
-    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1920&q=80" alt="" class="hero-photo w-full h-full object-cover object-center scale-105">
-    <div class="absolute inset-0 bg-gradient-to-br from-[#16290A]/95 via-[#16290A]/82 to-[#1E3A0E]/60"></div>
-    <div class="absolute inset-0 bg-hero-glow opacity-60"></div>
-    <div class="absolute -top-24 -right-24 w-[28rem] h-[28rem] rounded-full bg-brand-accent/20 blur-3xl"></div>
-  </div>
-  <div class="relative w-full page-wrap">
-    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <div class="lg:col-span-7 reveal">
-        <p class="mb-5 text-[11px] sm:text-[12px] font-semibold tracking-[0.12em] uppercase text-white/95">POKHARA-13, GANDAKI PROVINCE • B2B HEALTHCARE AGENCY</p>
-        <h1 class="font-heading text-white leading-[1.05] tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]" style="font-size: clamp(2.3rem, 1.3rem + 3.6vw, 4.4rem);">
-          Digital communication<br>
-          for hospitals, labs,<br>
-          clinics &amp; doctors.
-        </h1>
-        <p class="text-white/90 text-lg sm:text-[1.15rem] mt-7 leading-relaxed max-w-2xl">
+<!-- HERO -->
+<section id="home" class="on-dark relative overflow-hidden bg-forest-deep">
+  <div class="page-wrap relative py-16 lg:py-24">
+    <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
+      <div class="reveal lg:col-span-7">
+        <p class="mb-5 text-[13px] font-semibold uppercase tracking-[0.08em] text-caution">Pokhara-13, Gandaki Province &bull; B2B healthcare agency</p>
+        <h1 class="type-display text-white">Digital communication for <span class="scribble-light">hospitals, labs, clinics &amp; doctors.</span></h1>
+        <p class="type-lead mt-6 max-w-2xl text-white/90">
           <strong class="font-semibold text-white">Saha Sansar</strong> helps healthcare organizations across Gandaki Province build a trustworthy online presence through clinically reviewed content, medical branding, Google Business Profiles, and transparent monthly reporting.
         </p>
-        <div class="flex flex-wrap items-center gap-4 mt-9">
-          <a href="#contact" class="btn-soft inline-flex items-center gap-2 bg-white text-brand-dark px-7 py-3.5 rounded-xl font-semibold hover:bg-[#F4F8F6] shadow-card">
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="#contact" class="btn btn-light">
             <span>Book a free call</span>
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0-4 4m4-4H3"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0-4 4m4-4H3"/></svg>
           </a>
-          <a href="{% url 'services' %}" class="btn-soft inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-medium text-white border border-white/40 bg-white/5 backdrop-blur-sm hover:bg-white/15 hover:border-white/70">
-            <span>Explore services</span>
-          </a>
+          <a href="{% url 'services' %}" class="btn btn-ghost">Explore services</a>
         </div>
+        <p class="hand mt-6 inline-flex items-center gap-3 text-2xl text-caution">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 flex-shrink-0" fill="none" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 8c10-2 22 4 26 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5"/><path d="M25 22l7 3-1-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          A free call, a simple plan.
+        </p>
       </div>
-
-      <div class="lg:col-span-5 reveal reveal-delay-2">
-        <div class="rounded-2xl border border-white/15 bg-[#16290A]/55 backdrop-blur-md p-6 sm:p-7 shadow-card">
-          <p class="text-[11px] font-semibold tracking-[0.16em] uppercase text-brand-gold">Why teams choose us</p>
-          <ul class="mt-5 space-y-4">
-            <li class="flex items-start gap-3">
-              <span class="mt-0.5 w-7 h-7 rounded-lg bg-white/10 text-brand-gold flex items-center justify-center flex-shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
-              </span>
-              <div>
-                <p class="font-semibold text-white text-[15px]">Healthcare-focused</p>
-                <p class="text-sm text-white/75 mt-0.5 leading-relaxed">Built for hospitals, labs, clinics, and professionals.</p>
-              </div>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="mt-0.5 w-7 h-7 rounded-lg bg-white/10 text-brand-gold flex items-center justify-center flex-shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
-              </span>
-              <div>
-                <p class="font-semibold text-white text-[15px]">Responsible communication</p>
-                <p class="text-sm text-white/75 mt-0.5 leading-relaxed">Clear messaging that respects care and privacy.</p>
-              </div>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="mt-0.5 w-7 h-7 rounded-lg bg-white/10 text-brand-gold flex items-center justify-center flex-shrink-0">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
-              </span>
-              <div>
-                <p class="font-semibold text-white text-[15px]">A local partner</p>
-                <p class="text-sm text-white/75 mt-0.5 leading-relaxed">Based in Pokhara, working closely with your team.</p>
-              </div>
-            </li>
-          </ul>
-          <div class="mt-6 pt-5 border-t border-white/15 flex items-start gap-3">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-brand-gold flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
-            <p class="text-sm text-white/85 leading-relaxed"><span class="font-semibold text-white">Our commitment:</span> clinical claims and health content are reviewed by qualified healthcare professionals before publishing.</p>
+      <div class="reveal reveal-delay-1 relative lg:col-span-5">
+        <figure class="relative mx-auto max-w-md">
+          <div class="photo-print rotate-[2deg]">
+            <img src="{% static 'images/hero.webp' %}" alt="A doctor using a phone in a clinic" width="1600" height="1067" class="aspect-[4/3] w-full object-cover">
           </div>
-        </div>
+          <div class="stamp absolute -left-4 -top-7 h-24 w-24 rotate-[-8deg] flex-col" aria-hidden="true">
+            <span class="font-heading text-xl font-semibold leading-none">Pokhara</span>
+            <span class="mt-1 block text-[9px] font-semibold uppercase tracking-[0.14em]">Nepal</span>
+          </div>
+          <figcaption class="hand mt-6 text-center text-2xl text-white/80">Close to your clinic, not a call centre.</figcaption>
+        </figure>
       </div>
     </div>
   </div>
 </section>
 
-<section id="about" class="section-full page-wrap py-20">
-  <div class="grid lg:grid-cols-12 gap-10 items-start">
-    <div class="lg:col-span-5 reveal">
-      <p class="eyebrow text-[13px] font-semibold tracking-[0.12em] uppercase text-brand-blue mb-3">About us</p>
-      <h2 class="font-heading text-3xl sm:text-4xl text-brand-dark leading-tight">A local team with a healthcare focus.</h2>
-      <p class="text-[#55655F] mt-5 leading-relaxed">
+<!-- ABOUT -->
+<section id="about" class="section-pad page-wrap">
+  <div class="grid items-start gap-12 lg:grid-cols-12">
+    <div class="reveal lg:col-span-5">
+      <p class="eyebrow mb-3">About us</p>
+      <h2 class="type-h2 text-forest">A local team with a <span class="scribble">healthcare focus.</span></h2>
+      <p class="type-lead mt-5 max-w-prose text-body">
         Saha Sansar is a Pokhara-based creative communications agency for the healthcare sector. We help healthcare organizations strengthen their presence through responsible content, thoughtful design, website support, and clear reporting.
       </p>
     </div>
-    <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
-      <div class="reveal reveal-delay-1 bg-white p-6 rounded-xl border border-brand-line shadow-sm">
-        <p class="text-[11px] font-semibold tracking-[0.14em] text-[#7C8A84] uppercase mb-3">Vision</p>
-        <h3 class="font-heading text-xl text-brand-dark">A trusted growth partner</h3>
-        <p class="text-[#55655F] text-sm mt-2 leading-relaxed">To become a trusted digital communication and growth-support partner for healthcare organizations in Gandaki Province and beyond.</p>
+    <div class="reveal reveal-delay-1 grid gap-7 sm:grid-cols-2 lg:col-span-7">
+      <div class="note relative rotate-[-1deg] p-6">
+        <span class="tape" aria-hidden="true"></span>
+        <p class="mb-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">Vision</p>
+        <h3 class="type-h3 text-forest">A trusted growth partner</h3>
+        <p class="type-small mt-2 text-body">To become a trusted digital communication and growth-support partner for healthcare organizations in Gandaki Province and beyond.</p>
       </div>
-      <div class="reveal reveal-delay-2 bg-white p-6 rounded-xl border border-brand-line shadow-sm">
-        <p class="text-[11px] font-semibold tracking-[0.14em] text-[#7C8A84] uppercase mb-3">Mission</p>
-        <h3 class="font-heading text-xl text-brand-dark">Clear, ethical communication</h3>
-        <p class="text-[#55655F] text-sm mt-2 leading-relaxed">To deliver accurate, accessible, and professional healthcare communication through reliable digital services, ethical practices, and measurable improvement.</p>
+      <div class="note relative rotate-[1deg] p-6">
+        <span class="tape" aria-hidden="true"></span>
+        <p class="mb-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">Mission</p>
+        <h3 class="type-h3 text-forest">Clear, ethical communication</h3>
+        <p class="type-small mt-2 text-body">To deliver accurate, accessible, and professional healthcare communication through reliable digital services, ethical practices, and measurable improvement.</p>
       </div>
     </div>
   </div>
 
-  <div class="mt-10 grid md:grid-cols-3 gap-5">
-    <div class="reveal reveal-delay-1 p-6 rounded-xl bg-brand-mint/70 border border-[#D3E6C2]">
-      <h3 class="font-heading text-xl text-brand-dark">Connect</h3>
-      <p class="text-[#55655F] text-sm mt-2 leading-relaxed">Build meaningful relationships between healthcare institutions and their communities.</p>
+  <div class="mt-14 grid gap-8 md:grid-cols-3">
+    <div class="reveal border-t-2 border-forest/15 pt-5">
+      <span class="font-heading text-sm font-semibold text-accent" aria-hidden="true">01</span>
+      <h3 class="type-h3 mt-1 text-forest">Connect</h3>
+      <p class="type-small mt-2 text-body">Build meaningful relationships between healthcare institutions and their communities.</p>
     </div>
-    <div class="reveal reveal-delay-2 p-6 rounded-xl bg-brand-mint/70 border border-[#D3E6C2]">
-      <h3 class="font-heading text-xl text-brand-dark">Care</h3>
-      <p class="text-[#55655F] text-sm mt-2 leading-relaxed">Communicate responsibly, respectfully, and with attention to patient privacy.</p>
+    <div class="reveal reveal-delay-1 border-t-2 border-forest/15 pt-5">
+      <span class="font-heading text-sm font-semibold text-accent" aria-hidden="true">02</span>
+      <h3 class="type-h3 mt-1 text-forest">Care</h3>
+      <p class="type-small mt-2 text-body">Communicate responsibly, respectfully, and with attention to patient privacy.</p>
     </div>
-    <div class="reveal reveal-delay-3 p-6 rounded-xl bg-brand-mint/70 border border-[#D3E6C2]">
-      <h3 class="font-heading text-xl text-brand-dark">Support</h3>
-      <p class="text-[#55655F] text-sm mt-2 leading-relaxed">Provide dependable digital services and ongoing improvement.</p>
+    <div class="reveal reveal-delay-2 border-t-2 border-forest/15 pt-5">
+      <span class="font-heading text-sm font-semibold text-accent" aria-hidden="true">03</span>
+      <h3 class="type-h3 mt-1 text-forest">Support</h3>
+      <p class="type-small mt-2 text-body">Provide dependable digital services and ongoing improvement.</p>
     </div>
   </div>
 </section>
 
-<section id="why" class="section-full bg-white border-b border-brand-line/70 py-20">
+<!-- WHY -->
+<section id="why" class="section-pad border-y border-line bg-white">
   <div class="page-wrap">
-    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <div class="lg:col-span-5 reveal">
-        <div class="relative max-w-md mx-auto lg:mx-0">
-          <img src="{% static 'images/why-saha-sansar.jpg' %}" alt="A doctor holding a tablet in a bright clinic" class="w-full h-[26rem] sm:h-[30rem] object-cover rounded-3xl shadow-card">
-          <div class="absolute -bottom-6 right-2 sm:right-6 bg-brand-dark text-white rounded-2xl px-5 py-4 shadow-card max-w-[13rem]">
-            <p class="font-heading text-3xl leading-none text-brand-gold">Pokhara</p>
-            <p class="text-xs text-white/75 mt-1.5 leading-relaxed">Local team, close to your clinic.</p>
+    <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+      <div class="reveal lg:col-span-5">
+        <div class="relative mx-auto max-w-sm lg:mx-0">
+          <div class="photo-print rotate-[-2deg]">
+            <img src="{% static 'images/why-saha-sansar.webp' %}" alt="A doctor holding a tablet in a bright clinic" width="880" height="1184" loading="lazy" class="h-[26rem] w-full object-cover sm:h-[30rem]">
+          </div>
+          <span class="tape -left-4 top-2" aria-hidden="true"></span>
+          <div class="absolute -bottom-6 -right-2 max-w-[13rem] rotate-[2deg] rounded-card bg-forest px-5 py-4 shadow-raised sm:-right-6">
+            <p class="font-heading text-3xl leading-none text-caution">Pokhara</p>
+            <p class="mt-1.5 text-xs leading-relaxed text-white/80">Local team, close to your clinic.</p>
           </div>
         </div>
       </div>
-      <div class="lg:col-span-7 reveal reveal-delay-1">
-        <p class="eyebrow text-[13px] font-semibold tracking-[0.12em] uppercase text-brand-blue mb-3">Why Saha Sansar</p>
-        <h2 class="font-heading text-3xl sm:text-4xl text-brand-dark leading-tight">A team that understands healthcare and communication.</h2>
-        <p class="text-[#55655F] mt-4 leading-relaxed max-w-2xl">We bring marketing and design skills to a process built on accuracy, privacy, and your approval.</p>
+      <div class="reveal reveal-delay-1 lg:col-span-7">
+        <p class="eyebrow mb-3">Why Saha Sansar</p>
+        <h2 class="type-h2 text-forest">A team that <span class="scribble">understands healthcare.</span></h2>
+        <p class="type-lead mt-4 max-w-2xl text-body">We bring marketing and design skills to a process built on accuracy, privacy, and your approval.</p>
 
-        <div class="mt-7 divide-y divide-brand-line border-t border-brand-line">
-          <div class="reveal reveal-delay-1 flex items-start gap-5 py-4">
-            <span class="font-heading text-sm text-brand-blue pt-1">01</span>
+        <div class="mt-8 divide-y divide-line border-t border-line">
+          <div class="reveal flex items-start gap-5 py-5">
+            <span class="pt-1 font-heading text-sm font-semibold text-accent" aria-hidden="true">01</span>
             <div>
-              <h3 class="font-heading text-xl text-brand-dark">Made for healthcare</h3>
-              <p class="text-sm text-[#55655F] mt-1">We work only with hospitals, labs, clinics, and doctors.</p>
+              <h3 class="font-heading text-xl font-semibold text-forest">Made for healthcare</h3>
+              <p class="type-small mt-1 text-body">We work only with hospitals, labs, clinics, and doctors.</p>
             </div>
           </div>
-          <div class="reveal reveal-delay-2 flex items-start gap-5 py-4">
-            <span class="font-heading text-sm text-brand-blue pt-1">02</span>
+          <div class="reveal reveal-delay-1 flex items-start gap-5 py-5">
+            <span class="pt-1 font-heading text-sm font-semibold text-accent" aria-hidden="true">02</span>
             <div>
-              <h3 class="font-heading text-xl text-brand-dark">Responsible by default</h3>
-              <p class="text-sm text-[#55655F] mt-1">Clinical claims are reviewed, and you approve everything.</p>
+              <h3 class="font-heading text-xl font-semibold text-forest">Responsible by default</h3>
+              <p class="type-small mt-1 text-body">Clinical claims are reviewed, and you approve everything.</p>
             </div>
           </div>
-          <div class="reveal reveal-delay-3 flex items-start gap-5 py-4">
-            <span class="font-heading text-sm text-brand-blue pt-1">03</span>
+          <div class="reveal reveal-delay-1 flex items-start gap-5 py-5">
+            <span class="pt-1 font-heading text-sm font-semibold text-accent" aria-hidden="true">03</span>
             <div>
-              <h3 class="font-heading text-xl text-brand-dark">Clear and practical</h3>
-              <p class="text-sm text-[#55655F] mt-1">Agreed scope, simple timelines, and honest updates.</p>
+              <h3 class="font-heading text-xl font-semibold text-forest">Clear and practical</h3>
+              <p class="type-small mt-1 text-body">Agreed scope, simple timelines, and honest updates.</p>
             </div>
           </div>
-          <div class="reveal reveal-delay-4 flex items-start gap-5 py-4">
-            <span class="font-heading text-sm text-brand-blue pt-1">04</span>
+          <div class="reveal reveal-delay-2 flex items-start gap-5 py-5">
+            <span class="pt-1 font-heading text-sm font-semibold text-accent" aria-hidden="true">04</span>
             <div>
-              <h3 class="font-heading text-xl text-brand-dark">Local, easy to reach</h3>
-              <p class="text-sm text-[#55655F] mt-1">Based in Pokhara and close by when you need support.</p>
+              <h3 class="font-heading text-xl font-semibold text-forest">Local, easy to reach</h3>
+              <p class="type-small mt-1 text-body">Based in Pokhara and close by when you need support.</p>
             </div>
           </div>
         </div>
@@ -165,21 +148,21 @@
   </div>
 </section>
 
-
-<section id="process" class="section-full page-wrap py-20">
-  <div class="max-w-2xl reveal">
-    <p class="eyebrow text-[13px] font-semibold tracking-[0.12em] uppercase text-brand-blue mb-3">How we work</p>
-    <h2 class="font-heading text-3xl sm:text-4xl text-brand-dark leading-tight">A simple, accountable process</h2>
-    <p class="text-[#55655F] mt-4 leading-relaxed">Every engagement begins with an agreed scope, deliverables, timeline, and fee. Our process is a cycle, so each project keeps improving.</p>
+<!-- PROCESS + TEAM -->
+<section id="process" class="section-pad page-wrap">
+  <div class="max-w-2xl">
+    <p class="eyebrow mb-3">How we work</p>
+    <h2 class="type-h2 text-forest">A simple, accountable process</h2>
+    <p class="type-lead mt-4 text-body">Every engagement begins with an agreed scope, deliverables, timeline, and fee. Our process is a cycle, so each project keeps improving.</p>
   </div>
 
-  <div class="mt-12 grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+  <div class="mt-12 grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
     <!-- Cycle diagram -->
-    <div class="reveal mx-auto w-full max-w-[420px]">
-      <svg id="cycle-svg" viewBox="0 0 440 440" class="w-full h-auto select-none" role="img" aria-label="Circular process: Listen, Assess, Create and approve, Measure and improve, then repeat.">
+    <div class="mx-auto w-full max-w-[420px]">
+      <svg id="cycle-svg" viewBox="0 0 440 440" class="h-auto w-full select-none" role="img" aria-label="Circular process: Listen, Assess, Create and approve, Measure and improve, then repeat.">
         <defs>
           <marker id="cycle-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M1 1 L9 5 L1 9 z" fill="#0E75AF"></path>
+            <path d="M1 1 L9 5 L1 9 z" fill="#377018"></path>
           </marker>
         </defs>
 
@@ -190,46 +173,44 @@
           <!-- Dashed ring -->
           <circle cx="220" cy="220" r="150" fill="none" stroke="#BFD3B0" stroke-width="2" stroke-dasharray="4 7"></circle>
 
-          <!-- Clockwise arrows (spin) -->
+          <!-- Clockwise arrows -->
           <g id="cycle-arrows" style="transform-origin: 220px 220px; transform-box: view-box; animation: cycle-spin 14s linear infinite;">
-            <path d="M281 83 A150 150 0 0 1 357 159" fill="none" stroke="#0E75AF" stroke-width="2.5" stroke-linecap="round" marker-end="url(#cycle-arrow)"></path>
-            <path d="M357 281 A150 150 0 0 1 281 357" fill="none" stroke="#0E75AF" stroke-width="2.5" stroke-linecap="round" marker-end="url(#cycle-arrow)"></path>
-            <path d="M159 357 A150 150 0 0 1 83 281" fill="none" stroke="#0E75AF" stroke-width="2.5" stroke-linecap="round" marker-end="url(#cycle-arrow)"></path>
-            <path d="M83 159 A150 150 0 0 1 159 83" fill="none" stroke="#0E75AF" stroke-width="2.5" stroke-linecap="round" marker-end="url(#cycle-arrow)"></path>
+            <path d="M281 83 A150 150 0 0 1 357 159" fill="none" stroke="#377018" stroke-width="2.5" stroke-linecap="round" marker-end="url(#cycle-arrow)"></path>
+            <path d="M357 281 A150 150 0 0 1 281 357" fill="none" stroke="#377018" stroke-width="2.5" stroke-linecap="round" marker-end="url(#cycle-arrow)"></path>
+            <path d="M159 357 A150 150 0 0 1 83 281" fill="none" stroke="#377018" stroke-width="2.5" stroke-linecap="round" marker-end="url(#cycle-arrow)"></path>
+            <path d="M83 159 A150 150 0 0 1 159 83" fill="none" stroke="#377018" stroke-width="2.5" stroke-linecap="round" marker-end="url(#cycle-arrow)"></path>
           </g>
 
           <!-- Step 1: Listen (top) -->
           <circle cx="220" cy="70" r="46" fill="#FFFFFF" stroke="#E4E8E6" stroke-width="1.5"></circle>
           <circle cx="220" cy="56" r="11" fill="#EAF4DF"></circle>
-          <text x="220" y="60" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="11" font-weight="600" fill="#1F2D2A">1</text>
+          <text x="220" y="60" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="11" font-weight="600" fill="#14251F">1</text>
           <text x="220" y="82" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="600" fill="#1E3A0E">Listen</text>
 
           <!-- Step 2: Assess (right) -->
           <circle cx="370" cy="220" r="46" fill="#FFFFFF" stroke="#E4E8E6" stroke-width="1.5"></circle>
           <circle cx="370" cy="206" r="11" fill="#EAF4DF"></circle>
-          <text x="370" y="210" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="11" font-weight="600" fill="#1F2D2A">2</text>
+          <text x="370" y="210" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="11" font-weight="600" fill="#14251F">2</text>
           <text x="370" y="232" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="600" fill="#1E3A0E">Assess</text>
 
           <!-- Step 3: Create & approve (bottom) -->
           <circle cx="220" cy="370" r="46" fill="#FFFFFF" stroke="#E4E8E6" stroke-width="1.5"></circle>
           <circle cx="220" cy="352" r="11" fill="#EAF4DF"></circle>
-          <text x="220" y="356" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="11" font-weight="600" fill="#1F2D2A">3</text>
+          <text x="220" y="356" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="11" font-weight="600" fill="#14251F">3</text>
           <text x="220" y="376" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="600" fill="#1E3A0E">Create &amp;</text>
           <text x="220" y="391" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="600" fill="#1E3A0E">approve</text>
 
           <!-- Step 4: Measure & improve (left) -->
           <circle cx="70" cy="220" r="46" fill="#FFFFFF" stroke="#E4E8E6" stroke-width="1.5"></circle>
           <circle cx="70" cy="202" r="11" fill="#EAF4DF"></circle>
-          <text x="70" y="206" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="11" font-weight="600" fill="#1F2D2A">4</text>
+          <text x="70" y="206" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="11" font-weight="600" fill="#14251F">4</text>
           <text x="70" y="226" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="600" fill="#1E3A0E">Measure &amp;</text>
           <text x="70" y="241" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="600" fill="#1E3A0E">improve</text>
         </g>
 
         <!-- Center -->
-        <text x="220" y="205" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="17" font-weight="600" fill="#1E3A0E">A continuous</text>
-        <text x="220" y="226" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="17" font-weight="600" fill="#1E3A0E">cycle</text>
-        <text x="220" y="247" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#55655F">Each round makes</text>
-        <text x="220" y="260" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#55655F">the next one better</text>
+        <text x="220" y="216" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="17" font-weight="600" fill="#1E3A0E">Our process</text>
+        <text x="220" y="237" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#55655F">Repeats every round</text>
       </svg>
       <style>
         @keyframes cycle-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -238,118 +219,94 @@
     </div>
 
     <!-- Step details -->
-    <div class="grid sm:grid-cols-2 gap-4">
-      <div class="reveal reveal-delay-1 bg-white p-5 rounded-xl border border-brand-line shadow-sm">
-        <div class="flex items-center gap-3 mb-2">
-          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand-mint text-brand-dark text-xs font-semibold font-heading flex-shrink-0">1</span>
-          <h3 class="font-heading text-xl text-brand-dark">Listen</h3>
+    <div class="grid gap-4 sm:grid-cols-2">
+      {% for step in process_steps %}
+      <div class="rounded-card border border-line bg-white p-5 shadow-rest">
+        <div class="mb-2 flex items-center gap-3">
+          <span class="inline-flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-mint font-heading text-xs font-semibold text-forest">{{ forloop.counter }}</span>
+          <h3 class="font-heading text-xl text-forest">{{ step.title }}</h3>
         </div>
-        <p class="text-sm text-[#55655F] leading-relaxed">We learn about your goals, services, and the community you serve.</p>
+        <p class="type-small text-body">{{ step.description }}</p>
       </div>
-      <div class="reveal reveal-delay-2 bg-white p-5 rounded-xl border border-brand-line shadow-sm">
-        <div class="flex items-center gap-3 mb-2">
-          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand-mint text-brand-dark text-xs font-semibold font-heading flex-shrink-0">2</span>
-          <h3 class="font-heading text-xl text-brand-dark">Assess</h3>
-        </div>
-        <p class="text-sm text-[#55655F] leading-relaxed">We review your current digital presence and identify practical gaps.</p>
-      </div>
-      <div class="reveal reveal-delay-3 bg-white p-5 rounded-xl border border-brand-line shadow-sm">
-        <div class="flex items-center gap-3 mb-2">
-          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand-mint text-brand-dark text-xs font-semibold font-heading flex-shrink-0">3</span>
-          <h3 class="font-heading text-xl text-brand-dark">Create &amp; approve</h3>
-        </div>
-        <p class="text-sm text-[#55655F] leading-relaxed">We plan, create, get your approval, and publish responsibly.</p>
-      </div>
-      <div class="reveal reveal-delay-4 bg-white p-5 rounded-xl border border-brand-line shadow-sm">
-        <div class="flex items-center gap-3 mb-2">
-          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand-mint text-brand-dark text-xs font-semibold font-heading flex-shrink-0">4</span>
-          <h3 class="font-heading text-xl text-brand-dark">Measure &amp; improve</h3>
-        </div>
-        <p class="text-sm text-[#55655F] leading-relaxed">We track results monthly and refine what matters most.</p>
-      </div>
+      {% endfor %}
     </div>
   </div>
 
-  <div class="reveal mt-8 p-5 rounded-xl bg-brand-mint/45 border border-brand-line">
-    <p class="text-sm text-[#55655F]"><span class="font-semibold text-brand-dark">Full cycle:</span> Listen, assess, plan, create, obtain approval, publish, measure, and improve, then repeat.</p>
-  </div>
-
-  <div class="mt-16">
-    <div class="reveal relative rounded-2xl overflow-hidden">
-      <img src="{% static 'images/team.jpg' %}" alt="The Saha Sansar team working together" class="w-full h-56 sm:h-72 object-cover object-center">
-      <div class="absolute inset-0 bg-gradient-to-r from-[#16290A]/95 via-[#16290A]/70 to-[#16290A]/15"></div>
-      <div class="absolute inset-0 flex items-center">
-        <div class="px-7 sm:px-10 max-w-lg">
-          <p class="eyebrow text-[12px] font-semibold tracking-[0.12em] uppercase text-brand-gold mb-2">Our team</p>
-          <h3 class="font-heading text-2xl sm:text-3xl text-white leading-tight">The people behind the work</h3>
-          <p class="text-sm text-white/80 mt-2">Five roles, one focus: responsible healthcare communication.</p>
-        </div>
+  <div class="mt-20">
+    <div class="reveal relative mx-auto max-w-4xl">
+      <div class="photo-print rotate-[-0.8deg]">
+        <img src="{% static 'images/team.webp' %}" alt="The Saha Sansar team working together" width="1100" height="818" loading="lazy" class="aspect-[16/9] w-full object-cover">
       </div>
+      <span class="tape tape-center top-[-0.5rem]" aria-hidden="true"></span>
     </div>
-    <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-6">
-      {% for role, desc in team_roles %}
-      <div class="reveal border-t-2 border-brand-line pt-4">
-        <span class="font-heading text-sm text-brand-blue">{{ forloop.counter|stringformat:"02d" }}</span>
-        <h4 class="font-heading text-lg text-brand-dark mt-1">{{ role }}</h4>
-        <p class="text-sm text-[#55655F] mt-1.5 leading-relaxed">{{ desc }}</p>
+    <p class="hand mt-7 text-center text-2xl text-forest">The people behind the work &mdash; five roles, one focus.</p>
+    <div class="mt-9 grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-5">
+      {% for role in team_roles %}
+      <div class="reveal border-t-2 border-line pt-4">
+        <h3 class="font-heading text-lg font-semibold text-forest">{{ role.title }}</h3>
+        <p class="type-small mt-1.5 text-body">{{ role.description }}</p>
       </div>
       {% endfor %}
     </div>
   </div>
 </section>
 
-<section id="ethics" class="section-full bg-brand-dark relative overflow-hidden border-y border-white/10 py-16">
-  <div class="page-wrap relative">
-    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <div class="lg:col-span-5 reveal">
-        <div class="relative max-w-md mx-auto lg:mx-0">
-          <img src="{% static 'images/responsibility.jpg' %}" alt="A doctor and a communications specialist reviewing content together" class="w-full h-64 sm:h-[22rem] object-cover rounded-2xl border border-white/10">
-          <div class="absolute -bottom-5 right-3 sm:right-5 bg-white rounded-xl px-5 py-3 shadow-card">
-            <p class="font-heading text-brand-dark text-lg leading-none">Approved before it goes live</p>
-            <p class="text-xs text-[#55655F] mt-1">Every post, every time.</p>
+<!-- HEALTHCARE RESPONSIBILITY -->
+<section id="ethics" class="on-dark section-pad relative overflow-hidden bg-forest">
+  <div class="page-wrap">
+    <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+      <div class="reveal lg:col-span-5">
+        <div class="relative mx-auto max-w-sm lg:mx-0">
+          <div class="photo-print rotate-[2deg]">
+            <img src="{% static 'images/responsibility.webp' %}" alt="A doctor and a communications specialist reviewing content together" width="1100" height="818" loading="lazy" class="aspect-[4/3] w-full object-cover">
+          </div>
+          <div class="absolute -bottom-5 -left-2 max-w-[14rem] rotate-[-1.5deg] rounded-card bg-white px-5 py-3 shadow-raised sm:-left-5">
+            <p class="font-heading text-lg font-semibold leading-none text-forest">Approved before it goes live</p>
+            <p class="mt-1 text-xs text-body">Every post, every time.</p>
           </div>
         </div>
       </div>
-      <div class="lg:col-span-7 reveal reveal-delay-1">
-        <p class="eyebrow text-[13px] font-semibold tracking-[0.12em] uppercase text-brand-gold mb-3">Healthcare responsibility</p>
-        <h2 class="font-heading text-2xl sm:text-3xl text-white leading-tight">Communication that respects care</h2>
-        <p class="text-white/75 mt-3 leading-relaxed max-w-xl">Four simple rules guide every project we take on.</p>
+      <div class="reveal reveal-delay-1 lg:col-span-7">
+        <p class="eyebrow-dark mb-3">Healthcare responsibility</p>
+        <h2 class="type-h2 text-white">Communication that respects care</h2>
+        <p class="type-lead mt-3 max-w-xl text-white/80">Four simple rules guide every project we take on.</p>
+        <p class="hand mt-2 text-2xl text-caution">No shortcuts.</p>
 
         <div class="mt-6 divide-y divide-white/10 border-t border-white/10">
-          <div class="reveal reveal-delay-1 flex items-start gap-4 py-4">
-            <span class="w-9 h-9 rounded-lg bg-white/10 text-brand-gold flex items-center justify-center flex-shrink-0">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/></svg>
+          <div class="reveal flex items-start gap-4 py-4">
+            <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-field bg-white/10 text-caution">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
             </span>
             <div>
-              <h3 class="font-heading text-lg text-white">Not medical care</h3>
-              <p class="text-sm text-white/70 mt-0.5">We do not give diagnosis, treatment, or emergency care.</p>
+              <h3 class="font-heading text-lg font-semibold text-white">Not medical care</h3>
+              <p class="type-small mt-0.5 text-white/75">We do not give diagnosis, treatment, or emergency care.</p>
+            </div>
+          </div>
+          <div class="reveal reveal-delay-1 flex items-start gap-4 py-4">
+            <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-field bg-white/10 text-caution">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
+            </span>
+            <div>
+              <h3 class="font-heading text-lg font-semibold text-white">Reviewed by professionals</h3>
+              <p class="type-small mt-0.5 text-white/75">A qualified professional checks all clinical claims.</p>
+            </div>
+          </div>
+          <div class="reveal reveal-delay-1 flex items-start gap-4 py-4">
+            <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-field bg-white/10 text-caution">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
+            </span>
+            <div>
+              <h3 class="font-heading text-lg font-semibold text-white">Consent first</h3>
+              <p class="type-small mt-0.5 text-white/75">Patient stories and images are used only with consent.</p>
             </div>
           </div>
           <div class="reveal reveal-delay-2 flex items-start gap-4 py-4">
-            <span class="w-9 h-9 rounded-lg bg-white/10 text-brand-gold flex items-center justify-center flex-shrink-0">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
+            <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-field bg-white/10 text-caution">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
             </span>
             <div>
-              <h3 class="font-heading text-lg text-white">Reviewed by professionals</h3>
-              <p class="text-sm text-white/70 mt-0.5">A qualified professional checks all clinical claims.</p>
-            </div>
-          </div>
-          <div class="reveal reveal-delay-3 flex items-start gap-4 py-4">
-            <span class="w-9 h-9 rounded-lg bg-white/10 text-brand-gold flex items-center justify-center flex-shrink-0">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
-            </span>
-            <div>
-              <h3 class="font-heading text-lg text-white">Consent first</h3>
-              <p class="text-sm text-white/70 mt-0.5">Patient stories and images are used only with consent.</p>
-            </div>
-          </div>
-          <div class="reveal reveal-delay-4 flex items-start gap-4 py-4">
-            <span class="w-9 h-9 rounded-lg bg-white/10 text-brand-gold flex items-center justify-center flex-shrink-0">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
-            </span>
-            <div>
-              <h3 class="font-heading text-lg text-white">Honest results</h3>
-              <p class="text-sm text-white/70 mt-0.5">We never fake reviews or promise clinical results.</p>
+              <h3 class="font-heading text-lg font-semibold text-white">Honest results</h3>
+              <p class="type-small mt-0.5 text-white/75">We never fake reviews or promise clinical results.</p>
             </div>
           </div>
         </div>
@@ -358,176 +315,125 @@
   </div>
 </section>
 
-<section id="faq" class="section-full page-wrap py-20">
-  <div class="grid lg:grid-cols-12 gap-10 items-start">
-    <div class="lg:col-span-4 reveal">
-      <p class="eyebrow text-[13px] font-semibold tracking-[0.12em] uppercase text-brand-blue mb-3">FAQs</p>
-      <h2 class="font-heading text-3xl sm:text-4xl text-brand-dark leading-tight">Good to know</h2>
-      <p class="text-[#55655F] mt-4 leading-relaxed">A few quick answers for anyone new to Saha Sansar. Still curious? We’re happy to talk.</p>
+<!-- FAQ -->
+<section id="faq" class="section-pad page-wrap">
+  <div class="grid items-start gap-12 lg:grid-cols-12">
+    <div class="reveal lg:col-span-4">
+      <h2 class="type-h2 text-forest">Questions we hear from hospitals and clinics</h2>
+      <p class="type-lead mt-4 text-body">A few quick answers for anyone new to Saha Sansar. Still curious? We&rsquo;re happy to talk.</p>
+      <p class="hand mt-6 text-2xl text-accent">Ask us anything.</p>
     </div>
-    <div class="lg:col-span-8 space-y-4">
-      <details class="reveal reveal-delay-1 group bg-white border border-brand-line rounded-xl p-5 shadow-sm">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-brand-dark">
-          <span>What is Saha Sansar?</span>
-          <span class="text-brand-blue group-open:rotate-45 transition-transform text-xl leading-none">+</span>
+    <div class="reveal reveal-delay-1 border-t border-line lg:col-span-8">
+      {% for faq in faqs %}
+      <details class="faq-item">
+        <summary>
+          <span class="flex items-baseline gap-4">
+            <span class="font-heading text-sm font-semibold text-accent" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+            <span class="font-heading text-lg font-semibold sm:text-xl">{{ faq.question }}</span>
+          </span>
+          <span class="faq-icon" aria-hidden="true">+</span>
         </summary>
-        <p class="mt-3 text-sm text-[#55655F] leading-relaxed">Saha Sansar is a Pokhara-based creative communications agency for healthcare. We help hospitals, labs, clinics, and healthcare professionals share clear, trustworthy information online.</p>
+        <p class="faq-answer type-small text-body">{{ faq.answer }}</p>
       </details>
-      <details class="reveal reveal-delay-2 group bg-white border border-brand-line rounded-xl p-5 shadow-sm">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-brand-dark">
-          <span>Are you a hospital or a clinic?</span>
-          <span class="text-brand-blue group-open:rotate-45 transition-transform text-xl leading-none">+</span>
-        </summary>
-        <p class="mt-3 text-sm text-[#55655F] leading-relaxed">No. We’re not a medical provider. We don’t offer diagnosis, treatment, or emergency services—we handle marketing and communication for healthcare teams.</p>
-      </details>
-      <details class="reveal reveal-delay-3 group bg-white border border-brand-line rounded-xl p-5 shadow-sm">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-brand-dark">
-          <span>Who do you work with?</span>
-          <span class="text-brand-blue group-open:rotate-45 transition-transform text-xl leading-none">+</span>
-        </summary>
-        <p class="mt-3 text-sm text-[#55655F] leading-relaxed">Hospitals, diagnostic laboratories, clinics, and individual healthcare professionals who want a clear, professional presence online.</p>
-      </details>
-      <details class="reveal reveal-delay-4 group bg-white border border-brand-line rounded-xl p-5 shadow-sm">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-brand-dark">
-          <span>How do you handle medical information?</span>
-          <span class="text-brand-blue group-open:rotate-45 transition-transform text-xl leading-none">+</span>
-        </summary>
-        <p class="mt-3 text-sm text-[#55655F] leading-relaxed">Carefully. Clinical claims and health-education content are reviewed by a qualified healthcare professional, and everything is shared only after your approval.</p>
-      </details>
-      <details class="reveal reveal-delay-4 group bg-white border border-brand-line rounded-xl p-5 shadow-sm">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-brand-dark">
-          <span>How do we get started?</span>
-          <span class="text-brand-blue group-open:rotate-45 transition-transform text-xl leading-none">+</span>
-        </summary>
-        <p class="mt-3 text-sm text-[#55655F] leading-relaxed">Book a free call or get in touch below. We’ll learn about your goals, suggest a clear next step, and agree on scope before any work begins.</p>
-      </details>
-      <details class="reveal reveal-delay-2 group bg-white border border-brand-line rounded-xl p-5 shadow-sm">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-brand-dark">
-          <span>How much does it cost?</span>
-          <span class="text-brand-blue group-open:rotate-45 transition-transform text-xl leading-none">+</span>
-        </summary>
-        <p class="mt-3 text-sm text-[#55655F] leading-relaxed">Pricing depends on scope, channels, and deliverables. We share a clear written quote before work starts. Advertising budgets are handled separately and transparently.</p>
-      </details>
+      {% endfor %}
     </div>
   </div>
 </section>
 
-<section id="contact" class="section-full page-wrap py-20">
-  <div class="grid lg:grid-cols-2 gap-12 items-start">
+<!-- CONTACT -->
+<section id="contact" class="section-pad border-t border-line page-wrap">
+  <div class="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
     <div class="reveal">
-      <p class="eyebrow text-[13px] font-semibold tracking-[0.12em] uppercase text-brand-blue mb-3">Contact</p>
-      <h2 class="font-heading text-3xl sm:text-4xl text-brand-dark leading-tight">Let's talk about your goals</h2>
-      <p class="text-[#55655F] mt-4 leading-relaxed">
+      <h2 class="type-h2 text-forest">Let&rsquo;s talk about your goals</h2>
+      <p class="hand mt-3 text-2xl text-accent">Tell us where you are, and where you want to go.</p>
+      <p class="type-lead mt-4 text-body">
         Reach out to discuss how Saha Sansar can support your hospital, laboratory, clinic, or practice with responsible digital communication.
       </p>
 
       <div class="mt-8 space-y-5">
         <div class="flex gap-4">
-          <div class="w-10 h-10 rounded-xl bg-brand-mint text-brand-accent flex items-center justify-center flex-shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+          <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-field bg-mint text-accent">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
           </div>
           <div>
-            <p class="font-semibold text-brand-dark">Email</p>
-            <a href="mailto:sahasansar4u@gmail.com" class="text-[#55655F] hover:text-brand-accent transition-colors">sahasansar4u@gmail.com</a>
+            <p class="font-semibold text-forest">Email</p>
+            <a href="mailto:sahasansar4u@gmail.com" class="text-body underline decoration-line underline-offset-4 transition-colors hover:text-accent">sahasansar4u@gmail.com</a>
           </div>
         </div>
         <div class="flex gap-4">
-          <div class="w-10 h-10 rounded-xl bg-brand-mint text-brand-accent flex items-center justify-center flex-shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>
+          <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-field bg-mint text-accent">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>
           </div>
           <div>
-            <p class="font-semibold text-brand-dark">Phone / WhatsApp</p>
-            <p class="text-[#55655F]">Available on request</p>
+            <p class="font-semibold text-forest">Phone / WhatsApp</p>
+            <p class="text-body">Available on request</p>
           </div>
         </div>
         <div class="flex gap-4">
-          <div class="w-10 h-10 rounded-xl bg-brand-mint text-brand-accent flex items-center justify-center flex-shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
+          <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-field bg-mint text-accent">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
           </div>
           <div>
-            <p class="font-semibold text-brand-dark">Office</p>
-            <p class="text-[#55655F]">Bhadrakali Chowk, Pokhara-13,<br>Gandaki Province, Nepal</p>
+            <p class="font-semibold text-forest">Office</p>
+            <p class="text-body">Bhadrakali Chowk, Pokhara-13,<br>Gandaki Province, Nepal</p>
           </div>
         </div>
         <div class="flex gap-4">
-          <div class="w-10 h-10 rounded-xl bg-brand-mint text-brand-accent flex items-center justify-center flex-shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+          <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-field bg-mint text-accent">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
           </div>
           <div>
-            <p class="font-semibold text-brand-dark">Working hours</p>
-            <p class="text-[#55655F]">Sunday &ndash; Friday, 10:00 AM &ndash; 6:00 PM</p>
+            <p class="font-semibold text-forest">Working hours</p>
+            <p class="text-body">Sunday &ndash; Friday, 10:00 AM &ndash; 6:00 PM</p>
           </div>
         </div>
       </div>
 
-      <div class="mt-10 p-5 rounded-xl border border-brand-line bg-white shadow-sm">
-        <p class="text-sm text-[#55655F] leading-relaxed"><span class="font-medium text-brand-dark">What happens next:</span> We'll review your message and get back to you to understand your needs and suggest a clear next step.</p>
+      <div class="mt-10 border-l-2 border-dashed border-[#BFD3B0] pl-5">
+        <p class="type-small text-body"><span class="font-semibold text-forest">What happens next:</span> We&rsquo;ll review your message and get back to you to understand your needs and suggest a clear next step.</p>
       </div>
     </div>
 
-    <div class="reveal reveal-delay-1 bg-white p-7 sm:p-8 rounded-2xl border border-brand-line shadow-card">
-      <h3 class="font-heading text-2xl text-brand-dark">Send us a message</h3>
-      <p class="text-sm text-[#6F7C78] mt-1 mb-6">Share a few details and we'll get back to you.</p>
+    <div class="reveal reveal-delay-1 note relative p-7 sm:p-8">
+      <span class="tape tape-center" aria-hidden="true"></span>
+      <h3 class="font-heading text-2xl font-semibold text-forest">Send us a message</h3>
+      <p class="type-small mt-1 text-body">Share a few details and we&rsquo;ll get back to you.</p>
 
-      <div id="form-success" class="hidden mb-5 p-4 rounded-xl bg-brand-mint border border-[#D9E8CE] text-brand-dark text-sm">
-        Thank you. Your message has been received. We'll get back to you soon.
+      {% if sent %}
+      <div role="status" class="mt-5 rounded-field border border-success bg-mint p-4 text-sm text-forest">
+        Thank you. Your message has been received. We&rsquo;ll get back to you soon.
       </div>
+      {% endif %}
 
-      <form id="enquiry-form" class="space-y-4">
-        <div>
-          <label class="block text-sm font-medium text-[#37423F] mb-1.5">Organization name</label>
-          <input type="text" required class="field w-full border border-[#D5DEDA] rounded-xl px-3.5 py-2.5 text-sm transition" placeholder="e.g. Pokhara Care Clinic">
+      <form method="post" action="{% url 'home' %}#contact" class="mt-6 space-y-4">
+        {% csrf_token %}
+        {% if form.errors %}
+        <div role="alert" class="rounded-field border border-danger-line bg-danger-bg p-4 text-sm text-danger">
+          Please check the fields below and try again.
         </div>
-        <div>
-          <label class="block text-sm font-medium text-[#37423F] mb-1.5">Organization type</label>
-          <select class="field w-full border border-[#D5DEDA] rounded-xl px-3.5 py-2.5 text-sm transition">
-            <option>Hospital</option>
-            <option>Laboratory</option>
-            <option>Clinic</option>
-            <option>Healthcare Professional</option>
-            <option>Other</option>
-          </select>
+        {% endif %}
+
+        <div class="hp-field" aria-hidden="true">
+          {{ form.website }}
         </div>
-        <div>
-          <label class="block text-sm font-medium text-[#37423F] mb-1.5">Your name</label>
-          <input type="text" required class="field w-full border border-[#D5DEDA] rounded-xl px-3.5 py-2.5 text-sm transition" placeholder="Full name">
-        </div>
-        <div class="grid sm:grid-cols-2 gap-4">
+
+        {% for field in form %}
+          {% if field.name != 'website' %}
           <div>
-            <label class="block text-sm font-medium text-[#37423F] mb-1.5">Email</label>
-            <input type="email" required class="field w-full border border-[#D5DEDA] rounded-xl px-3.5 py-2.5 text-sm transition" placeholder="name@example.com">
+            <label class="field-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}
+            <p class="field-error-msg" id="{{ field.id_for_label }}-error">{{ error }}</p>
+            {% endfor %}
           </div>
-          <div>
-            <label class="block text-sm font-medium text-[#37423F] mb-1.5">Phone / WhatsApp</label>
-            <input type="text" class="field w-full border border-[#D5DEDA] rounded-xl px-3.5 py-2.5 text-sm transition" placeholder="+977-98...">
-          </div>
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-[#37423F] mb-1.5">Service needed</label>
-          <input type="text" class="field w-full border border-[#D5DEDA] rounded-xl px-3.5 py-2.5 text-sm transition" placeholder="e.g. Social media, website, branding">
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-[#37423F] mb-1.5">Message</label>
-          <textarea rows="4" required class="field w-full border border-[#D5DEDA] rounded-xl px-3.5 py-2.5 text-sm transition resize-y" placeholder="Tell us about your goals..."></textarea>
-        </div>
-        <button type="submit" class="btn-soft w-full bg-brand-dark text-white py-3 rounded-xl font-medium hover:bg-[#16290A]">Send message</button>
-        <p class="text-xs text-[#7C8A84]">By submitting, you agree to be contacted by Saha Sansar about your message.</p>
+          {% endif %}
+        {% endfor %}
+
+        <button type="submit" class="btn btn-primary w-full">Send message</button>
+        <p class="text-xs text-muted">By submitting, you agree to be contacted by Saha Sansar about your message.</p>
       </form>
     </div>
   </div>
 </section>
 
-<script>
-  (function () {
-    const form = document.getElementById('enquiry-form');
-    const success = document.getElementById('form-success');
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      success.classList.remove('hidden');
-      this.reset();
-      setTimeout(function () { success.classList.add('hidden'); }, 5000);
-    });
-  })();
-</script>
 {% endblock %}
-

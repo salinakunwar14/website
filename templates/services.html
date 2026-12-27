@@ -1,42 +1,57 @@
 {% extends 'base.html' %}
+{% block title %}Services — Saha Sansar{% endblock %}
+{% block description %}Healthcare marketing services from Saha Sansar: social media, content, branding, websites, Google visibility, campaigns and reporting for hospitals, labs, clinics and doctors.{% endblock %}
+{% block og_title %}Services — Saha Sansar{% endblock %}
+{% block og_description %}Social media, content, branding, websites, Google visibility, campaigns and reporting for healthcare teams.{% endblock %}
+{% block twitter_title %}Services — Saha Sansar{% endblock %}
+{% block twitter_description %}Social media, content, branding, websites, Google visibility, campaigns and reporting for healthcare teams.{% endblock %}
+
 {% block content %}
 
-<section class="bg-hero-glow border-b border-brand-line/70">
-  <div class="page-wrap py-16 lg:py-20">
-    <div class="max-w-3xl reveal">
-      <div class="flex items-center gap-3 mb-5">
-        <span class="warm-rule"></span>
-        <p class="text-[13px] font-semibold tracking-[0.12em] uppercase text-brand-blue">Our services</p>
-      </div>
-      <h1 class="font-heading text-4xl sm:text-5xl text-brand-dark leading-[1.08] tracking-tight">Digital support built for healthcare teams</h1>
-      <p class="text-[#55655F] text-lg mt-5 leading-relaxed">
+<section class="border-b border-line">
+  <div class="page-wrap py-14 md:py-20">
+    <nav aria-label="Breadcrumb" class="mb-6">
+      <ol class="flex items-center gap-2 text-sm text-muted">
+        <li><a href="{% url 'home' %}" class="underline decoration-line underline-offset-4 transition-colors hover:text-accent">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-body">Services</li>
+      </ol>
+    </nav>
+    <div class="reveal max-w-4xl">
+      <p class="hand mb-2 text-2xl text-accent">One team for the whole picture.</p>
+      <h1 class="type-display text-forest">Digital support built for <span class="scribble">healthcare teams</span></h1>
+      <p class="type-lead mt-5 max-w-2xl text-body">
         We help hospitals, laboratories, clinics, and healthcare professionals communicate clearly online. Every service is planned with care, reviewed with you, and delivered with a clear scope.
       </p>
     </div>
   </div>
 </section>
 
-<section class="page-wrap py-16">
-  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-    {% for title, desc in services %}
-    <div class="reveal card-lift bg-white p-6 rounded-xl border border-brand-line shadow-sm">
-      <div class="flex items-baseline gap-3 mb-3">
-        <span class="text-sm font-semibold text-brand-blue font-heading">0{{ forloop.counter }}</span>
-        <h3 class="font-heading text-xl text-brand-dark leading-snug">{{ title }}</h3>
+<section class="section-pad page-wrap">
+  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+    {% for service in services %}
+    <div class="reveal {% if forloop.counter == 2 or forloop.counter == 5 or forloop.counter == 8 %}lg:mt-12{% endif %}">
+      <div class="card card-hover h-full p-6">
+        <div class="flex items-start justify-between gap-4">
+          <h2 class="font-heading text-xl font-semibold leading-snug text-forest">{{ service.title }}</h2>
+          <span class="font-heading text-3xl font-semibold leading-none text-accent/30" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+        </div>
+        <p class="type-small mt-3 text-body">{{ service.description }}</p>
       </div>
-      <p class="text-[#55655F] text-sm leading-relaxed pl-8">{{ desc }}</p>
     </div>
     {% endfor %}
   </div>
 
-  <div class="reveal mt-12 p-7 sm:p-8 rounded-2xl bg-brand-mint/60 border border-[#D3E6C2] flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-    <div>
-      <h2 class="font-heading text-2xl sm:text-3xl text-brand-dark">Not sure what you need?</h2>
-      <p class="text-[#55655F] mt-2 leading-relaxed">We can start with a conversation and recommend the right mix of services for your goals.</p>
+  <div class="reveal mt-16 grid items-center gap-8 border-t-2 border-dashed border-[#BFD3B0] pt-10 md:grid-cols-12">
+    <div class="md:col-span-8">
+      <h2 class="type-h2 text-forest">Not sure what you need?</h2>
+      <p class="type-lead mt-3 max-w-2xl text-body">We can start with a conversation and recommend the right mix of services for your goals.</p>
     </div>
-    <a href="{% url 'home' %}#contact" class="btn-soft inline-flex items-center justify-center bg-brand-dark text-white px-6 py-3 rounded-xl font-medium hover:bg-[#16290A] whitespace-nowrap">Book a free call</a>
+    <div class="md:col-span-4 md:justify-self-end">
+      <a href="{% url 'home' %}#contact" class="btn btn-primary whitespace-nowrap">Book a free call</a>
+      <p class="hand mt-3 text-2xl text-accent md:text-right">A simple hello is enough.</p>
+    </div>
   </div>
 </section>
 
 {% endblock %}
-

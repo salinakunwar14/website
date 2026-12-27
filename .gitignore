@@ -8,3 +8,9 @@ venv/
 db.sqlite3
 staticfiles/
 media/
+
+# Node (Tailwind build)
+node_modules/
+
+# Local server log
+server.log
