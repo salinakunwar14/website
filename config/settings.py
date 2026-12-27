@@ -40,13 +40,17 @@ if not SECRET_KEY:
 
 DEBUG = os.environ.get('DJANGO_DEBUG', 'False').lower() in ('1', 'true', 'yes', 'on')
 
-ALLOWED_HOSTS = [
-    h.strip()
-    for h in os.environ.get(
-        'DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,testserver'
-    ).split(',')
-    if h.strip()
-]
+if DEBUG:
+    # Allow local network devices (phones, tablets) to open the dev server.
+    ALLOWED_HOSTS = ['*']
+else:
+    ALLOWED_HOSTS = [
+        h.strip()
+        for h in os.environ.get(
+            'DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,testserver'
+        ).split(',')
+        if h.strip()
+    ]
 
 
 # Application definition
