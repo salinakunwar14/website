@@ -11,16 +11,16 @@
 
 <!-- HERO -->
 <section id="home" class="on-dark bg-brand-deep">
-  <div class="page-wrap py-14 md:py-20">
+  <div class="page-wrap py-10 md:py-20">
     <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
       <div class="lg:col-span-7">
         <h1 class="type-display text-[#F7F5F0]">Digital communication for hospitals, labs, clinics &amp; doctors.</h1>
         <p class="type-lead mt-6 max-w-xl text-white/90">
           <span class="font-semibold text-white">Saha Sansar</span> helps healthcare organizations across Gandaki Province build an online presence through clinically reviewed content, medical branding, Google Business Profiles, and monthly reporting.
         </p>
-        <div class="mt-8 flex flex-wrap items-center gap-6">
-          <a href="#contact" class="btn btn-light">Book a free call</a>
-          <a href="{% url 'services' %}" class="text-sm font-semibold text-white underline decoration-white/50 underline-offset-4 transition-colors hover:decoration-white">Explore services</a>
+        <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
+          <a href="#contact" class="btn btn-light w-full sm:w-auto">Book a free call</a>
+          <a href="{% url 'services' %}" class="text-center text-sm font-semibold text-white underline decoration-white/50 underline-offset-4 transition-colors hover:decoration-white sm:text-left">Explore services</a>
         </div>
       </div>
 
@@ -116,7 +116,7 @@
 
   <div class="mt-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
     <!-- Cycle diagram -->
-    <div class="w-full max-w-[400px] lg:col-span-5">
+    <div class="mx-auto w-full max-w-[300px] lg:mx-0 lg:max-w-[400px] lg:col-span-5">
       <svg id="cycle-svg" viewBox="24 24 392 392" class="h-auto w-full select-none" role="img" aria-label="Circular process: Listen, Assess, Create and approve, Measure and improve, then repeat.">
         <defs>
           <marker id="cycle-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">

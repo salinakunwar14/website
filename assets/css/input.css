@@ -51,6 +51,9 @@
     padding-top: clamp(3.5rem, 5.5vw, 6rem);
     padding-bottom: clamp(3.5rem, 5.5vw, 6rem);
   }
+  @media (max-width: 640px) {
+    .section-pad { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  }
 
   /* ---------- Type: one family, normal letter spacing ---------- */
   .type-display {
