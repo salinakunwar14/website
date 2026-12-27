@@ -287,6 +287,11 @@
     transition: opacity 240ms ease-out, transform 240ms ease-out, background-color 240ms ease-out, color 240ms ease-out;
   }
   .back-to-top.opacity-0 { transform: translateY(8px); }
+
+  /* ---------- Subtle scroll reveal ---------- */
+  .reveal { transition: opacity 300ms ease-out, transform 300ms ease-out; }
+  .js .reveal { opacity: 0; transform: translateY(12px); }
+  .js .reveal.is-visible { opacity: 1; transform: translateY(0); }
   .back-to-top:hover {
     background-color: #E3F0FA;
     color: #0B3A63;
@@ -316,6 +321,7 @@
     transform: none !important;
   }
   .back-to-top.opacity-0 { transform: none !important; }
+  .js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   .btn:hover:not(:disabled),
   .btn-light:hover:not(:disabled) {
     transform: none !important;
