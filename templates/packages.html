@@ -29,7 +29,7 @@
 <section class="section-pad page-wrap">
   <div class="grid gap-10 md:grid-cols-3 md:gap-8">
     {% for pkg in packages %}
-    <div class="border-t-2 pt-6 {% if pkg.featured %}border-brand{% else %}border-line{% endif %}">
+    <div class="package-col border-t-2 pt-6 {% if pkg.featured %}border-brand{% else %}border-line{% endif %}">
       {% if pkg.featured and pkg.note %}
       <p class="mb-1 text-sm font-semibold text-muted">{{ pkg.note }}</p>
       {% endif %}

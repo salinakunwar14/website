@@ -215,11 +215,12 @@
     margin-left: -0.9rem;
     padding-left: calc(0.9rem - 2px);
     border-left: 2px solid transparent;
-    transition: border-color 240ms ease-out;
+    transition: border-color 240ms ease-out, background-color 240ms ease-out;
   }
   .row-link:hover,
   .row-link:focus-within {
     border-left-color: #0B3A63;
+    background-color: #F4F7FA;
     transition-duration: 150ms;
   }
   .row-link .row-label {
@@ -242,6 +243,10 @@
   }
 
   /* ---------- Photo caption nudge ---------- */
+  .photo-figure {
+    transition: border-color 240ms ease-out;
+  }
+  .photo-figure:hover { border-color: #1A73B5; }
   .photo-figure .figure-caption {
     transition: transform 240ms ease-out;
   }
@@ -254,10 +259,10 @@
   .faq-item { border-bottom: 1px solid #D3DEE8; }
   .faq-item summary {
     @apply flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-brand-deep;
-    transition: color 240ms ease-out;
+    transition: color 240ms ease-out, background-color 240ms ease-out;
   }
   .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-item summary:hover { color: #1A73B5; transition-duration: 150ms; }
+  .faq-item summary:hover { color: #1A73B5; background-color: #F4F7FA; transition-duration: 150ms; }
   .faq-item .faq-icon {
     @apply text-accent text-2xl leading-none;
   }
@@ -271,12 +276,20 @@
   .footer-link:hover { @apply text-white; transition-duration: 150ms; }
 
   .back-to-top {
-    transition: opacity 240ms ease-out, background-color 240ms ease-out, color 240ms ease-out;
+    transition: opacity 240ms ease-out, transform 240ms ease-out, background-color 240ms ease-out, color 240ms ease-out;
   }
+  .back-to-top.opacity-0 { transform: translateY(8px); }
   .back-to-top:hover {
     background-color: #E3F0FA;
     color: #0B3A63;
   }
+
+  /* ---------- Package columns: quiet hover ---------- */
+  .package-col { transition: background-color 240ms ease-out; }
+  .package-col:hover { background-color: #F7F9FC; }
+
+  /* ---------- Process wheel: spins faster on hover ---------- */
+  #cycle-svg:hover #cycle-arrows { animation-duration: 7s; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -294,6 +307,7 @@
   .photo-figure:hover .figure-caption {
     transform: none !important;
   }
+  .back-to-top.opacity-0 { transform: none !important; }
   .btn:hover:not(:disabled),
   .btn-light:hover:not(:disabled) {
     transform: none !important;
