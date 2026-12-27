@@ -104,7 +104,7 @@ The home page is one long page with anchored sections. The header and footer lin
 - Short paragraph about Saha Sansar's services.
 - One button "Book a free call" (goes to `#contact`) and one plain underlined text link "Explore services" (goes to the services page). No arrows or icons.
 - Right side: a real clinic photo (`static/images/hero.webp`, a doctor with a phone), straight in a rounded frame with a thin outline.
-- Caption under the photo: "Close to your clinic, not a call centre." with the opening quote hanging outside the left edge (`.hang-quote`).
+- Caption under the photo: "Our office is in Bhadrakali Chowk, Pokhara-13."
 
 ### 2. About us — `#about`
 - Left column: heading "A local team with a healthcare focus." in deep navy, a short intro, and two plain text blocks (no cards): **Vision** and **Mission**. A short line at the bottom ("Serving hospitals, diagnostic labs, and clinics across Gandaki Province.") sits on the photo's bottom edge.
@@ -143,7 +143,7 @@ The home page is one long page with anchored sections. The header and footer lin
   2. Reviewed by professionals
   3. Consent first
   4. Honest results
-- Below the rules: "No shortcuts." in light green with a hanging quote.
+- Below the rules: "You approve every post and page before it goes live."
 
 ### 6. FAQ — `#faq`
 - Left (sticky on large screens): heading "Questions we hear from hospitals and clinics" and a short intro.
@@ -269,7 +269,7 @@ Page-level components and helpers are written as plain CSS in `assets/css/input.
 
 - Layout: `.page-wrap`, `.section-pad`
 - Display type: `.type-display` (fluid, up to 4.75rem), `.type-h2`, `.type-h3`, `.type-lead`, `.type-small`
-- Type helpers: `.num` (DM Mono, slashed zero), `.hang-quote` (opening quotes hang outside the text edge)
+- Type helpers: `.num` (DM Mono, slashed zero)
 - Buttons and the form card: `.btn`, `.btn-primary`, `.btn-secondary`, `.btn-light`, `.card`
 - Form: `.field`, `.field-label`, `.field-error-msg`, `.hp-field`
 - Interaction: `.row-link` (left-gutter accent bar on hover), `.row-label`, `.photo-figure` / `.figure-caption`, `.header-inner` / `.is-scrolled`

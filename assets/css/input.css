@@ -103,12 +103,6 @@
     letter-spacing: 0;
   }
 
-  /* Opening quotes hang outside the text edge. */
-  .hang-quote {
-    hanging-punctuation: first allow-end last;
-    text-indent: -0.42em;
-  }
-
   /* ---------- Card: only the contact form uses it ---------- */
   .card {
     @apply rounded-card border border-[#C9D7E4] bg-white shadow-rest;
