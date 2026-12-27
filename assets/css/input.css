@@ -289,7 +289,7 @@
   .package-col:hover { background-color: #F7F9FC; }
 
   /* ---------- Process wheel: spins faster on hover ---------- */
-  #cycle-svg:hover #cycle-arrows { animation-duration: 7s; }
+  #cycle-svg:hover #cycle-arrows { animation-duration: 4s; }
 }
 
 @media (prefers-reduced-motion: reduce) {

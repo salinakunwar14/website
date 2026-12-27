@@ -127,7 +127,7 @@ The home page is one long page with anchored sections. The header and footer lin
   2. Assess (right)
   3. Create & approve (bottom)
   4. Measure & improve (left)
-  - Blue arrows between the steps point clockwise and spin slowly (one turn every 14 seconds). The spin is off when the browser asks for reduced motion. The bubbles show labels only, no step numbers.
+  - Blue arrows between the steps point clockwise and spin (one turn every 8 seconds). The spin is off when the browser asks for reduced motion. The bubbles show labels only, no step numbers.
   - Centre text: "Our process — Repeats every round".
   - The bubble labels are fixed in the SVG. The step details come from the database.
 - **Step rows**: the four steps from the `ProcessStep` model (title, description) as plain rows separated by lines, with no cards. Seeded steps match the SVG bubbles.
@@ -293,7 +293,7 @@ Page-level components and helpers are written as plain CSS in `assets/css/input.
   - The sticky header shrinks from 5rem to 4rem after 10px of scroll. It is fixed, so the page does not jump.
   - The hero caption (`.figure-caption`) shifts 2px right when you hover its photo.
   - Buttons shift colour and lift 1px on hover. Form focus is a crisp navy border with a 2px ring, same 6px corners.
-- The process wheel arrows spin once every 14 seconds. There are no bouncing arrows, floating icons, or scroll hijacking.
+- The process wheel arrows spin once every 8 seconds. There are no bouncing arrows, floating icons, or scroll hijacking.
 - With `prefers-reduced-motion: reduce`, the row bar, caption shift, button lift and wheel spin are off.
 
 Tailwind scans only `./templates/**/*.html` for class names. If you add Tailwind classes in a Python file, add that path to `content` in `tailwind.config.js`.
