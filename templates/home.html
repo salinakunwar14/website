@@ -10,7 +10,7 @@
 {% block content %}
 
 <!-- HERO -->
-<section id="home" class="on-dark bg-brand-deep">
+<section id="home" class="on-dark bg-brand">
   <div class="page-wrap py-10 md:py-20">
     <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
       <div class="lg:col-span-7">
@@ -19,7 +19,7 @@
           <span class="font-semibold text-white">Saha Sansar</span> helps healthcare organizations across Gandaki Province build an online presence through clinically reviewed content, medical branding, Google Business Profiles, and monthly reporting.
         </p>
         <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
-          <a href="#contact" class="btn btn-light w-full sm:w-auto">Book a free call</a>
+          <a href="#contact" class="btn btn-primary w-full sm:w-auto">Book a free call</a>
           <a href="{% url 'services' %}" class="text-center text-sm font-semibold text-white underline decoration-white/50 underline-offset-4 transition-colors hover:decoration-white sm:text-left">Explore services</a>
         </div>
       </div>
@@ -110,7 +110,7 @@
       <svg id="cycle-svg" viewBox="24 24 392 392" class="h-auto w-full select-none" role="img" aria-label="Circular process: Listen, Assess, Create and approve, Measure and improve, then repeat.">
         <defs>
           <marker id="cycle-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M1 1 L9 5 L1 9 z" fill="#1A73B5"></path>
+            <path d="M1 1 L9 5 L1 9 z" fill="#0071B3"></path>
           </marker>
         </defs>
 
@@ -123,10 +123,10 @@
 
           <!-- Clockwise arrows -->
           <g id="cycle-arrows" style="transform-origin: 220px 220px; transform-box: view-box; animation: cycle-spin 8s linear infinite;">
-            <path d="M281 83 A150 150 0 0 1 357 159" fill="none" stroke="#1A73B5" stroke-width="2.5" stroke-linecap="round" marker-end="url(#cycle-arrow)"></path>
-            <path d="M357 281 A150 150 0 0 1 281 357" fill="none" stroke="#1A73B5" stroke-width="2.5" stroke-linecap="round" marker-end="url(#cycle-arrow)"></path>
-            <path d="M159 357 A150 150 0 0 1 83 281" fill="none" stroke="#1A73B5" stroke-width="2.5" stroke-linecap="round" marker-end="url(#cycle-arrow)"></path>
-            <path d="M83 159 A150 150 0 0 1 159 83" fill="none" stroke="#1A73B5" stroke-width="2.5" stroke-linecap="round" marker-end="url(#cycle-arrow)"></path>
+            <path d="M281 83 A150 150 0 0 1 357 159" fill="none" stroke="#0071B3" stroke-width="2.5" stroke-linecap="round" marker-end="url(#cycle-arrow)"></path>
+            <path d="M357 281 A150 150 0 0 1 281 357" fill="none" stroke="#0071B3" stroke-width="2.5" stroke-linecap="round" marker-end="url(#cycle-arrow)"></path>
+            <path d="M159 357 A150 150 0 0 1 83 281" fill="none" stroke="#0071B3" stroke-width="2.5" stroke-linecap="round" marker-end="url(#cycle-arrow)"></path>
+            <path d="M83 159 A150 150 0 0 1 159 83" fill="none" stroke="#0071B3" stroke-width="2.5" stroke-linecap="round" marker-end="url(#cycle-arrow)"></path>
           </g>
 
           <!-- Step 1: Listen (top) -->
@@ -190,7 +190,7 @@
 </section>
 
 <!-- HEALTHCARE RESPONSIBILITY -->
-<section id="ethics" class="reveal on-dark section-pad bg-brand-deep">
+<section id="ethics" class="reveal on-dark section-pad bg-brand">
   <div class="page-wrap grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
     <div class="overflow-hidden rounded-card border border-white/15 lg:col-span-5">
       <img src="{% static 'images/responsibility.webp' %}" alt="A doctor and a communications specialist reviewing content together" width="1100" height="818" loading="lazy" class="aspect-[4/3] w-full object-cover">

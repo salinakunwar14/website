@@ -243,15 +243,15 @@ Admin passwords must be at least 10 characters. Django also rejects passwords th
 | Token | Hex | Use |
 | --- | --- | --- |
 | `ink` | `#0F2233` | Darkest text |
-| `brand` | `#1A73B5` | Logo blue: nav underline, links, small accents |
+| `brand` | `#0071B3` | Logo blue: nav underline, links, small accents |
 | `brand-deep` | `#0B3A63` | Hero and dark section background, main headings, primary buttons |
 | `#2A4A66` | muted navy | Row and list titles (Why, About labels, services, steps, roles) |
 | `brand-dark` | `#092C4D` | Button hover and pressed states |
-| `leaf` | `#7CBF3F` | Logo green, kept for small accents |
+| `leaf` | `#69B345` | Logo green, kept for small accents |
 | `lime` | `#BDE58A` | Highlight text and icons on blue |
 | `paper` | `#F4F7FA` | Light blue-grey band (Why section); page background is white |
 | `mist` | `#E3F0FA` | Soft blue fills, badges |
-| `accent` | `#1668A8` | Links, labels, small accents |
+| `accent` | `#0071B3` | Links, labels, small accents |
 | `body` | `#3D5060` | Body text |
 | `muted` | `#516476` | Muted grey, same blue-grey family as `body` |
 | `line` | `#D3DEE8` | Borders and dividers |

@@ -28,7 +28,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #1A73B5;
+    outline: 2px solid #0071B3;
     outline-offset: 2px;
   }
 
@@ -122,10 +122,10 @@
   .btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
   .btn-primary {
-    @apply border-brand-dark bg-brand-deep text-white;
+    @apply border-leaf-dark bg-leaf text-white;
   }
   .btn-primary:hover:not(:disabled) {
-    @apply bg-brand-dark;
+    @apply bg-leaf-dark;
     transform: translateY(-1px);
   }
 
@@ -252,7 +252,7 @@
   .photo-figure {
     transition: border-color 240ms ease-out;
   }
-  .photo-figure:hover { border-color: #1A73B5; }
+  .photo-figure:hover { border-color: #0071B3; }
   .photo-figure .figure-caption {
     transition: transform 240ms ease-out;
   }
@@ -270,7 +270,7 @@
   }
   .faq-item summary::-webkit-details-marker { display: none; }
   .faq-item summary:hover,
-  .faq-item summary:active { color: #1A73B5; background-color: #F4F7FA; transition-duration: 150ms; }
+  .faq-item summary:active { color: #0071B3; background-color: #F4F7FA; transition-duration: 150ms; }
   .faq-item .faq-icon {
     @apply text-accent text-2xl leading-none;
   }

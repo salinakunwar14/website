@@ -6,14 +6,15 @@ module.exports = {
       colors: {
         // Logo theme: blue leads, leaf green supports it.
         ink: '#0F2233',
-        brand: '#1A73B5',
+        brand: '#0071B3',
         'brand-deep': '#0B3A63',
         'brand-dark': '#092C4D',
-        leaf: '#7CBF3F',
+        leaf: '#69B345',
+        'leaf-dark': '#4F8A33',
         lime: '#BDE58A',
         paper: '#F4F7FA',
         mist: '#E3F0FA',
-        accent: '#1668A8',
+        accent: '#0071B3',
         body: '#3D5060',
         muted: '#516476',
         line: '#D3DEE8',
