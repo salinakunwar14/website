@@ -66,11 +66,11 @@
   }
 
   .section-pad {
-    padding-top: clamp(2.5rem, 4vw, 4rem);
-    padding-bottom: clamp(2.5rem, 4vw, 4rem);
+    padding-top: clamp(3.5rem, 6vw, 6rem);
+    padding-bottom: clamp(3.5rem, 6vw, 6rem);
   }
   @media (max-width: 640px) {
-    .section-pad { padding-top: 2rem; padding-bottom: 2rem; }
+    .section-pad { padding-top: 2.5rem; padding-bottom: 2.5rem; }
   }
 
   /* ---------- Type: one family, normal letter spacing ---------- */
@@ -382,14 +382,23 @@
   /* ---------- Process wheel: spins faster on hover ---------- */
   #cycle-svg:hover #cycle-arrows { animation-duration: 4s; }
 
-  /* ---------- Hero background: slow pan and zoom ---------- */
-  .hero-bg {
-    animation: hero-pan 18s ease-in-out infinite alternate;
-    will-change: transform;
+  /* ---------- Process arc (how it starts) ---------- */
+  .process-arc .arc-draw {
+    transition: stroke-dashoffset 1.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  @keyframes hero-pan {
-    0% { transform: scale(1.05) translate(0, 0); }
-    100% { transform: scale(1.12) translate(-1.5%, -1%); }
+  .process-arc.is-drawn .arc-draw {
+    stroke-dashoffset: 0;
+  }
+
+  /* ---------- Hero background: slow Ken Burns motion with fade ---------- */
+  .hero-bg {
+    animation: hero-kenburns 22s ease-in-out infinite alternate;
+    will-change: transform, opacity;
+  }
+  @keyframes hero-kenburns {
+    0% { transform: scale(1.05) translate(0, 0) rotate(0deg); opacity: 0.5; }
+    50% { transform: scale(1.16) translate(-2%, -1.2%) rotate(0.7deg); opacity: 1; }
+    100% { transform: scale(1.05) translate(0, 0) rotate(0deg); opacity: 0.5; }
   }
 }
 
@@ -418,6 +427,7 @@
   .js .reveal-flip { opacity: 1 !important; transform: none !important; transition: none !important; }
   .js .reveal-blur { opacity: 1 !important; filter: none !important; transform: none !important; transition: none !important; }
   .js .reveal-zoom { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .process-arc .arc-draw { transition: none !important; stroke-dashoffset: 0 !important; }
   .btn:hover:not(:disabled),
   .btn-light:hover:not(:disabled) {
     transform: none !important;

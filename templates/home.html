@@ -13,8 +13,8 @@
 <section id="home" class="on-dark relative overflow-hidden bg-brand-deep">
   <!-- Background photo -->
   <div class="absolute inset-0 z-0" aria-hidden="true">
-    <img src="{% static 'images/hero-bg.webp' %}" alt="" width="1392" height="752" loading="eager" class="h-full w-full object-cover hero-bg" style="filter:brightness(0.55); transform-origin:center;">
-    <div class="absolute inset-0" style="background-color:rgba(11,58,99,0.75);"></div>
+    <img src="{% static 'images/hero-bg.webp' %}" alt="" width="1392" height="752" loading="eager" class="h-full w-full object-cover hero-bg" style="filter:brightness(0.7); transform-origin:center;">
+    <div class="absolute inset-0" style="background-color:rgba(11,58,99,0.55);"></div>
   </div>
   <div class="page-wrap relative z-10 py-16 md:py-24 reveal-stagger">
     <div class="max-w-3xl">
@@ -49,7 +49,8 @@
   <div class="page-wrap">
   <div class="grid gap-6 lg:grid-cols-12 lg:gap-10">
     <div class="flex flex-col lg:col-span-7">
-      <h2 class="type-h2 text-brand-deep">A local team with a healthcare focus.</h2>
+      <p class="text-sm font-semibold text-brand">About us</p>
+      <h2 class="type-h2 mt-1 text-brand-deep">A local team with a healthcare focus.</h2>
       <p class="type-lead mt-5 max-w-2xl text-body">
         Saha Sansar is a Pokhara-based communications agency for healthcare. We help hospitals, labs, and clinics in Gandaki Province get found online and keep patients informed.
       </p>
@@ -82,7 +83,8 @@
 <section id="why" class="reveal-zoom section-pad bg-mist">
   <div class="page-wrap grid items-start gap-6 lg:grid-cols-12 lg:gap-10">
     <div class="lg:sticky lg:top-28 lg:col-span-5 lg:-mt-1">
-      <h2 class="type-h2 text-brand-deep">A team that understands healthcare.</h2>
+      <p class="text-sm font-semibold text-brand">Why Saha Sansar</p>
+      <h2 class="type-h2 mt-1 text-brand-deep">A team that understands healthcare.</h2>
       <p class="type-lead mt-5 max-w-lg text-body">We bring marketing and design skills to a process built on accuracy, privacy, and your approval.</p>
     </div>
 
@@ -110,104 +112,69 @@
 </section>
 
 <!-- PROCESS + TEAM -->
-<section id="process" class="reveal-right py-6 sm:py-8 bg-white">
+<section id="process" class="reveal-right py-12 sm:py-16 bg-white">
   <div class="page-wrap">
   <div class="max-w-2xl">
-    <h2 class="type-h2 text-brand-deep">A simple, accountable process</h2>
+    <p class="text-sm font-semibold text-brand">How we work</p>
+    <h2 class="type-h2 mt-1 text-brand-deep">A simple, accountable process</h2>
     <p class="type-lead mt-2 text-body">Agreed scope, timeline, and fee. The process repeats each round.</p>
   </div>
 
-  <div class="mt-4 grid items-start gap-6 lg:grid-cols-12 lg:gap-10">
-    <!-- Cycle diagram -->
-    <div class="mx-auto w-full max-w-[260px] lg:mx-0 lg:max-w-[320px] lg:col-span-5">
-      <svg id="cycle-svg" viewBox="24 24 392 392" class="h-auto w-full select-none" role="img" aria-label="Circular process: Listen, Assess, Create and approve, Measure and improve, then repeat.">
-        <defs>
-          <marker id="cycle-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M1 1 L9 5 L1 9 z" fill="#0071B3"></path>
-          </marker>
-        </defs>
-
-        <circle cx="220" cy="220" r="82" fill="#E3F0FA" stroke="#C5DAEC" stroke-width="1.5"></circle>
-
-        <!-- Movable wheel: ring, arrows, and steps -->
-        <g id="cycle-wheel">
-          <!-- Dashed ring -->
-          <circle cx="220" cy="220" r="150" fill="none" stroke="#A9C6DD" stroke-width="2" stroke-dasharray="4 7"></circle>
-
-          <!-- Clockwise arrows -->
-          <g id="cycle-arrows" style="transform-origin: 220px 220px; transform-box: view-box; animation: cycle-spin 8s linear infinite;">
-            <path d="M281 83 A150 150 0 0 1 357 159" fill="none" stroke="#0071B3" stroke-width="2.5" stroke-linecap="round" marker-end="url(#cycle-arrow)"></path>
-            <path d="M357 281 A150 150 0 0 1 281 357" fill="none" stroke="#0071B3" stroke-width="2.5" stroke-linecap="round" marker-end="url(#cycle-arrow)"></path>
-            <path d="M159 357 A150 150 0 0 1 83 281" fill="none" stroke="#0071B3" stroke-width="2.5" stroke-linecap="round" marker-end="url(#cycle-arrow)"></path>
-            <path d="M83 159 A150 150 0 0 1 159 83" fill="none" stroke="#0071B3" stroke-width="2.5" stroke-linecap="round" marker-end="url(#cycle-arrow)"></path>
-          </g>
-
-          <!-- Step 1: Listen (top) -->
-          <circle cx="220" cy="70" r="46" fill="#FFFFFF" stroke="#D3DEE8" stroke-width="1.5"></circle>
-          <text x="220" y="75" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="600" fill="#0B3A63">Listen</text>
-
-          <!-- Step 2: Assess (right) -->
-          <circle cx="370" cy="220" r="46" fill="#FFFFFF" stroke="#D3DEE8" stroke-width="1.5"></circle>
-          <text x="370" y="225" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="600" fill="#0B3A63">Assess</text>
-
-          <!-- Step 3: Create & approve (bottom) -->
-          <circle cx="220" cy="370" r="46" fill="#FFFFFF" stroke="#D3DEE8" stroke-width="1.5"></circle>
-          <text x="220" y="365" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="600" fill="#0B3A63">Create &amp;</text>
-          <text x="220" y="380" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="600" fill="#0B3A63">approve</text>
-
-          <!-- Step 4: Measure & improve (left) -->
-          <circle cx="70" cy="220" r="46" fill="#FFFFFF" stroke="#D3DEE8" stroke-width="1.5"></circle>
-          <text x="70" y="215" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="600" fill="#0B3A63">Measure &amp;</text>
-          <text x="70" y="230" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="600" fill="#0B3A63">improve</text>
-        </g>
-
-        <!-- Center -->
-        <text x="220" y="216" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="16" font-weight="600" fill="#0B3A63">Our process</text>
-        <text x="220" y="237" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="500" fill="#3D5060">Repeats every round</text>
-      </svg>
-      <style>
-        @keyframes cycle-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        @media (prefers-reduced-motion: reduce) { #cycle-arrows { animation: none !important; } }
-      </style>
-    </div>
-
-    <!-- Step details -->
-    <div class="lg:col-span-7">
-      <div class="divide-y divide-line border-t border-line reveal-stagger">
-        {% for step in process_steps %}
-        <div class="row-link py-3 reveal">
-          <h3 class="row-label font-heading text-lg font-semibold text-[#2A4A66]">{{ step.title }}</h3>
-          <p class="type-small mt-1.5 text-body">{{ step.description }}</p>
-        </div>
-        {% endfor %}
-      </div>
-    </div>
+  <!-- Sun Arc (how it starts) -->
+  <div class="process-arc relative mt-6" data-arc aria-hidden="true">
+    <svg viewBox="-20 -40 1040 280" class="w-full h-auto overflow-visible" role="img" aria-label="Process arc connecting four steps.">
+      <path d="M0 210 Q 500 -110 1000 210" fill="none" stroke="#C5DAEC" stroke-width="1.5" stroke-dasharray="3 7" />
+      <path class="arc-draw" d="M0 210 Q 500 -110 1000 210" fill="none" stroke="#0071B3" stroke-width="2.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" stroke-linecap="round" />
+      <circle cx="125" cy="140" r="7" fill="#FFFFFF" stroke="#0071B3" stroke-width="2" />
+      <circle cx="375" cy="60" r="7" fill="#FFFFFF" stroke="#0071B3" stroke-width="2" />
+      <circle cx="625" cy="60" r="7" fill="#FFFFFF" stroke="#0071B3" stroke-width="2" />
+      <circle cx="875" cy="140" r="7" fill="#FFFFFF" stroke="#0071B3" stroke-width="2" />
+      <circle class="arc-dot" cx="0" cy="210" r="12" fill="#0071B3" style="filter:drop-shadow(0 0 12px rgba(0,113,179,0.85))" />
+    </svg>
   </div>
 
-  <div class="mt-2">
-      <h2 class="type-h3 text-brand-deep">The people behind the work</h2>
-      <p class="type-small mt-2 max-w-2xl text-body">A small, senior team. Every role is hands-on.</p>
-      <div class="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 reveal-stagger">
-        {% for role in team_roles %}
-        <div class="rounded-card border border-line bg-white p-4 shadow-rest reveal">
-          <h3 class="font-heading text-base font-semibold text-[#2A4A66]">{{ role.title }}</h3>
-          <p class="type-small mt-1.5 text-body">{{ role.description }}</p>
-        </div>
-        {% endfor %}
-      </div>
+  <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 reveal-stagger">
+    {% for step in process_steps %}
+    <div class="reveal rounded-card border border-line bg-white p-5 shadow-rest">
+      <p class="text-xs font-semibold uppercase tracking-wide text-accent">Step {{ forloop.counter }}</p>
+      <h3 class="mt-2 font-heading text-lg font-semibold text-[#2A4A66]">{{ step.title }}</h3>
+      <p class="type-small mt-2 text-body">{{ step.description }}</p>
     </div>
+    {% endfor %}
+  </div>
+
   </div>
   </div>
 </section>
 
+<!-- TEAM -->
+<section id="team" class="reveal-left section-pad bg-mist">
+  <div class="page-wrap">
+    <div class="max-w-2xl">
+      <p class="text-sm font-semibold text-brand">Our team</p>
+    <h2 class="type-h2 mt-1 text-brand-deep">The people behind the work</h2>
+      <p class="type-lead mt-2 text-body">A small, senior team. Every role is hands-on.</p>
+    </div>
+    <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 reveal-stagger">
+      {% for role in team_roles %}
+      <div class="rounded-card border border-line bg-white p-4 shadow-rest reveal">
+        <h3 class="font-heading text-base font-semibold text-[#2A4A66]">{{ role.title }}</h3>
+        <p class="type-small mt-1.5 text-body">{{ role.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
 <!-- HEALTHCARE RESPONSIBILITY -->
-<section id="ethics" class="reveal-flip on-dark py-6 sm:py-8 bg-brand">
+<section id="ethics" class="reveal-flip on-dark py-12 sm:py-16 bg-brand">
   <div class="page-wrap grid items-start gap-6 lg:grid-cols-12 lg:gap-10">
     <div class="overflow-hidden rounded-card border border-white/15 lg:col-span-5 img-zoom reveal-tilt">
       <img src="{% static 'images/responsibility.webp' %}" alt="A doctor and a communications specialist reviewing content together" width="1100" height="818" loading="lazy" class="aspect-[4/3] w-full object-cover">
     </div>
     <div class="lg:col-span-7">
-      <h2 class="type-h2 text-white">Communication that respects care</h2>
+      <p class="text-sm font-semibold text-lime">Responsibilities</p>
+      <h2 class="type-h2 mt-1 text-white">Communication that respects care</h2>
       <p class="type-lead mt-2 max-w-xl text-white/90">Four simple rules guide every project we take on.</p>
 
       <div class="mt-4 divide-y divide-white/10 border-t border-white/10 reveal-stagger">
@@ -258,11 +225,12 @@
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="reveal-left py-6 sm:py-8 bg-white">
+<section id="contact" class="reveal-left py-12 sm:py-16 bg-white">
   <div class="page-wrap">
   <div class="grid items-start gap-6 lg:grid-cols-2 lg:gap-10">
     <div>
-      <h2 class="type-h2 text-brand-deep">Let&rsquo;s talk about your goals</h2>
+      <p class="text-sm font-semibold text-brand">Contact us</p>
+    <h2 class="type-h2 mt-1 text-brand-deep">Let&rsquo;s talk about your goals</h2>
       <p class="type-lead mt-2 max-w-xl text-body">
         Reach out to discuss how Saha Sansar can support your hospital, laboratory, clinic, or practice with responsible digital communication.
       </p>
@@ -274,7 +242,7 @@
           </div>
           <div>
             <p class="font-semibold text-brand-deep">Email</p>
-            <a href="mailto:sahasansar4u@gmail.com" class="text-body underline decoration-line underline-offset-4 transition-colors hover:text-accent">sahasansar4u@gmail.com</a>
+            <a href="mailto:sahasansarpvtltd@gmail.com" class="text-body underline decoration-line underline-offset-4 transition-colors hover:text-accent">sahasansarpvtltd@gmail.com</a>
           </div>
         </div>
         <div class="flex gap-4 reveal">
@@ -283,7 +251,8 @@
           </div>
           <div>
             <p class="font-semibold text-brand-deep">Phone / WhatsApp</p>
-            <p class="text-body">Available on request</p>
+            <p class="text-body">Phone: <a href="tel:+97761577467" class="underline decoration-line underline-offset-4 transition-colors hover:text-accent">+977 61 577467</a></p>
+            <p class="text-body">WhatsApp: <a href="https://wa.me/9779851411467" class="underline decoration-line underline-offset-4 transition-colors hover:text-accent">+977 9851411467</a></p>
           </div>
         </div>
         <div class="flex gap-4 reveal">

@@ -42,7 +42,7 @@ sahasansar_web/
 │       └── 0004_seed_content.py        Default services, packages, team roles, steps, FAQs
 ├── templates/
 │   ├── base.html           Shared layout: head/meta, header, footer, scripts
-│   ├── home.html           Home page (hero, about, process, ethics, FAQ, contact)
+│   ├── home.html           Home page (hero, about, why, process, team, ethics, FAQ, contact)
 │   ├── services.html       Services page
 │   └── packages.html       Packages page
 ├── static/
@@ -87,7 +87,7 @@ Every page extends `base.html`. It holds:
   - Logo and short agency description.
   - **Explore** column: Home, About us, Why Saha Sansar, How we work, FAQ (anchor links on the home page).
   - **Services** column: All services, Packages, Healthcare responsibility, Contact.
-  - **Contact** column: email `sahasansar4u@gmail.com`, office address, working hours.
+  - **Contact** column: email `sahasansarpvtltd@gmail.com`, office address, working hours.
   - Bottom row: copyright year and a line saying the agency does not provide diagnosis, treatment or emergency services.
 - **Back-to-top button**: a small white outlined square button with an up arrow and 6px corners (`aria-label="Back to top"`). It shows after 500 px of scroll and scrolls to the top (instant if the user prefers reduced motion).
 - **Scripts**: only the mobile menu toggle and the back-to-top button. There are no scroll animations, no parallax, and no fade-in effects.
@@ -96,69 +96,64 @@ Every page extends `base.html`. It holds:
 
 ## Home page (`templates/home.html`)
 
-The home page is one long page with anchored sections. The header and footer link to these anchors.
+The home page is one long page with anchored sections. The header and footer link to these anchors. Sections use scroll-reveal classes (`.reveal`, `.reveal-stagger`, etc.) that fade and slide in when they enter the viewport.
 
 ### 1. Hero — `#home`
-- Plain deep blue background (`brand-deep`), taken from the logo. No gradient, no glow.
-- Large left-aligned heading: "Digital communication for hospitals, labs, clinics & doctors." One colour, off-white `#F7F5F0`.
-- Short paragraph about Saha Sansar's services.
-- One button "Book a free call" (goes to `#contact`) and one plain underlined text link "Explore services" (goes to the services page). No arrows or icons.
-- Right side: a real clinic photo (`static/images/hero.webp`, a doctor with a phone), straight in a rounded frame with a thin outline.
-- Caption under the photo: "Our office is in Bhadrakali Chowk, Pokhara-13."
+- Deep blue background (`brand-deep`) with a full-bleed background photo (`static/images/hero-bg.webp`) that slowly zooms, pans, tilts and fades (`.hero-bg` animation). A dark blue overlay (`rgba(11,58,99,0.55)`) sits on top of the photo for text contrast.
+- Left-aligned content in a `page-wrap`:
+  - Heading: "Digital communication for hospitals, labs, clinics & doctors."
+  - Short paragraph: Saha Sansar helps hospitals, labs and clinics in Pokhara show up in local search and keep patients informed.
+  - Four pills: Medical branding, Google Business Profiles, Healthcare websites, Social content.
+  - Two buttons: "Explore services" (goes to the services page) and "Free 15-min call · Google listing review" (goes to `#contact`).
+- Bottom border line with three check items: clinical claims reviewed before going live, local Google Business & patient-search visibility, monthly report (reach, enquiries, next steps).
 
 ### 2. About us — `#about`
-- Left column: heading "A local team with a healthcare focus." in deep navy, a short intro, and two plain text blocks (no cards): **Vision** and **Mission**. A short line at the bottom ("Serving hospitals, diagnostic labs, and clinics across Gandaki Province.") sits on the photo's bottom edge.
-- Right column: a real clinic photo (`static/images/why-saha-sansar.webp`) in a rounded frame with a thin outline. On desktop the photo takes the height of the text column, so the bottoms line up.
-- Three values below, as simple rows separated by lines (not cards in a row): **Connect**, **Care**, **Support**.
+- Left column: heading "A local team with a healthcare focus." and a short intro paragraph. A small line at the bottom reads "Serving hospitals, diagnostic labs, and clinics across Gandaki Province."
+- Right column: photo `static/images/why-saha-sansar.webp` (a doctor holding a tablet) in a rounded frame.
+- Below: three rows separated by lines: **Connect**, **Care**, **Support** (title + one line each).
 
 ### 3. Why Saha Sansar — `#why`
-- Light blue-grey band (`paper`).
-- Left: heading "A team that understands healthcare." in deep navy (`brand-deep`, same as the hero) and intro line. Its top aligns with the first divider on the right.
-- Right: four plain rows separated by lines, with a line above the first row and below the last row. Row titles use a muted navy `#2A4A66`:
+- Light blue-grey band (`mist`).
+- Left (sticky on large screens): heading "A team that understands healthcare." and an intro line.
+- Right: four rows separated by lines:
   1. Made for healthcare
   2. Responsible by default
   3. Clear and practical
   4. Local, easy to reach
 
-### 4. How we work and team — `#process`
-- Heading "A simple, accountable process" and intro text.
-- **Circular process diagram**: an inline SVG wheel with four step bubbles around a dashed ring:
-  1. Listen (top)
-  2. Assess (right)
-  3. Create & approve (bottom)
-  4. Measure & improve (left)
-  - Blue arrows between the steps point clockwise and spin (one turn every 8 seconds). The spin is off when the browser asks for reduced motion. The bubbles show labels only, no step numbers.
-  - Centre text: "Our process — Repeats every round".
-  - The bubble labels are fixed in the SVG. The step details come from the database.
-- **Step rows**: the four steps from the `ProcessStep` model (title, description) as plain rows separated by lines, with no cards. Seeded steps match the SVG bubbles.
-- **Team block**:
-  - Team photo (`static/images/team.webp`) in a 4/12 column, capped at 384px wide, with a thin outline. The roles list sits to its right in an 8/12 column.
-  - Heading "The people behind the work" and a two-column list from the `TeamRole` model (title + one-line description). Seeded roles: Business Development, Marketing, IT & Web, Graphic Design, Content Creation.
+### 4. How we work — `#process`
+- Heading "A simple, accountable process" and an intro line.
+- Process arc SVG: a dashed arc with four dots and an animated line that draws as the section scrolls into view.
+- Four step cards from the `ProcessStep` model (title + description), in a responsive grid.
 
-### 5. Healthcare responsibility — `#ethics`
-- Deep blue section (`brand-deep`), plain background.
-- Left: real photo (`static/images/responsibility.webp`) straight in a rounded frame.
-- Right: heading "Communication that respects care", line "Four simple rules guide every project we take on.", and four plain rows separated by lines (no icons):
+### 5. Team — `#team`
+- Heading "The people behind the work" and an intro line.
+- Grid of cards from the `TeamRole` model (title + one-line description). Seeded roles: Business Development, Marketing, IT & Web, Graphic Design, Content Creation.
+
+### 6. Healthcare responsibility — `#ethics`
+- Deep blue section (`brand`) on a dark background.
+- Left: photo `static/images/responsibility.webp` (a doctor and a communications specialist) in a rounded frame.
+- Right: heading "Communication that respects care", intro line, and four rows:
   1. Not medical care
   2. Reviewed by professionals
   3. Consent first
   4. Honest results
-- Below the rules: "You approve every post and page before it goes live."
+- Below the rows: "You approve every post and page before it goes live."
 
-### 6. FAQ — `#faq`
+### 7. FAQ — `#faq`
 - Left (sticky on large screens): heading "Questions we hear from hospitals and clinics" and a short intro.
-- Right: expandable questions (`<details>` items) built from the `Faq` model, with no numbers and a plus icon that turns to a close icon when open. Seeded with six questions covering what Saha Sansar is, who they work with, medical review, pricing and getting started.
+- Right: expandable `<details>` items from the `Faq` model, with a `+` icon that becomes `×` when open. Seeded with six questions.
 
-### 7. Contact — `#contact`
+### 8. Contact — `#contact`
 - Left column:
   - Heading "Let's talk about your goals" and an intro paragraph.
-  - Contact details with small icons: email, phone/WhatsApp ("Available on request"), office address (Bhadrakali Chowk, Pokhara-13, Gandaki Province, Nepal), working hours (Sunday–Friday, 10:00 AM – 6:00 PM). Numbers (\`13\`, the hours) use \`.num\`: DM Mono with a slashed zero.
+  - Contact details with small icons: email, phone (+977 61 577467), WhatsApp (+977 9851411467), office address (Bhadrakali Chowk, Pokhara-13, Gandaki Province, Nepal), working hours (Sunday–Friday, 10:00 AM – 6:00 PM). Numbers use `.num` (DM Mono with a slashed zero).
   - A "What happens next" note below a thin top line.
 - Right column: the enquiry form in a white card (`.card`).
   - Fields: Organization name, Organization type (dropdown), Your name, Email, Phone / WhatsApp (optional), Service needed (optional), Message.
   - Hidden honeypot field (`website`) inside a `.hp-field` wrapper to trap bots.
-  - Server-side validation with plain-word messages, for example "That email address is not valid. Check it and try again." On error, the page shows "Some details need your attention. Please fix the fields marked below and try again." above the form, a clear sentence under each field, sets `aria-invalid`, and keeps what the user typed. The messages are defined in `core/forms.py`.
-  - On success, the enquiry is saved and the page redirects to `/?sent=1#contact`, which shows "Thank you. Your message has been received." above the form.
+  - Server-side validation with plain-word messages (defined in `core/forms.py`). On error the page shows a summary above the form, a sentence under each field, sets `aria-invalid`, and keeps the typed values.
+  - On success the enquiry is saved and the page redirects to `/?sent=1#contact`, showing a thank-you message above the form.
 
 The form also shows a CSRF token and a short consent line under the button.
 
@@ -286,7 +281,7 @@ Page-level components and helpers are written as plain CSS in `assets/css/input.
 
 ### Motion
 
-- All headings, text and photos are visible at once. There are no scroll fade-ins, no reveal system, and no IntersectionObserver.
+- Headings, text and photos fade and slide in as they scroll into view (`.reveal*` classes plus a small IntersectionObserver in `base.html`). Motion is still kept light.
 - Motion is only tied to actions, with fast-in / slow-out timing (150ms in, 240ms out, ease-out):
   - Nav links shift colour on hover; the current page keeps a static navy underline.
   - Rows with `.row-link` (Connect/Care/Support, Why, process steps, services) show a 2px navy bar in the left gutter and darken only that row's label on hover. Text stays on the same left edge.
@@ -303,7 +298,8 @@ Tailwind scans only `./templates/**/*.html` for class names. If you add Tailwind
 | File | Used for |
 | --- | --- |
 | `logo.jpeg` | Header and footer logo |
-| `hero.webp` | Home hero photo (doctor with a phone) |
+| `hero-bg.webp` | Home hero background photo (full-bleed, with slow Ken Burns fade) |
+| `hero.webp` | (legacy) Home hero photo |
 | `why-saha-sansar.webp` | About section photo (doctor with a tablet) |
 | `team.webp` | Team block photo in `#process` |
 | `responsibility.webp` | Healthcare responsibility section photo |

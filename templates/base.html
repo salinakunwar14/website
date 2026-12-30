@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'css/site.css' %}?v=20261259">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}?v=20261264">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
@@ -92,7 +92,7 @@
         <ul class="space-y-3 text-sm text-on-brand">
           <li class="flex items-start gap-3">
             <svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 flex-shrink-0 text-lime" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
-            <a href="mailto:sahasansar4u@gmail.com" class="footer-link underline decoration-white/25 hover:decoration-white">sahasansar4u@gmail.com</a>
+            <a href="mailto:sahasansarpvtltd@gmail.com" class="footer-link underline decoration-white/25 hover:decoration-white">sahasansarpvtltd@gmail.com</a>
           </li>
           <li class="flex items-start gap-3">
             <svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-4 w-4 flex-shrink-0 text-lime" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
@@ -182,6 +182,57 @@
         });
       }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
       document.querySelectorAll(revealSelector).forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
+  <script>
+    (function () {
+      var arcs = document.querySelectorAll('[data-arc]');
+      if (!arcs.length) return;
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function updateArc(arc) {
+        var path = arc.querySelector('.arc-draw');
+        var dot = arc.querySelector('.arc-dot');
+        if (!path) return;
+        var rect = arc.getBoundingClientRect();
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        // Progress 0..1 tied to scroll: starts when arc top reaches 85% of viewport,
+        // ends when arc bottom reaches 15% of viewport.
+        var start = vh * 0.85;
+        var end = -rect.height + vh * 0.15;
+        var progress = (start - rect.top) / (start - end);
+        if (progress < 0) progress = 0;
+        if (progress > 1) progress = 1;
+
+        if (reduceMotion) {
+          path.style.strokeDashoffset = '0';
+          if (dot) dot.style.display = 'none';
+          return;
+        }
+        // Disable CSS transition so the draw follows scroll exactly.
+        path.style.transition = 'none';
+        path.style.strokeDashoffset = String(1 - progress);
+        if (dot) {
+          dot.style.transition = 'none';
+          var total = 0;
+          try { total = path.getTotalLength(); } catch (e) { total = 0; }
+          if (total) {
+            var pt = path.getPointAtLength(total * progress);
+            dot.setAttribute('cx', pt.x);
+            dot.setAttribute('cy', pt.y);
+          }
+        }
+      }
+
+      function updateAll() {
+        arcs.forEach(updateArc);
+      }
+      window.addEventListener('scroll', updateAll, { passive: true });
+      window.addEventListener('resize', updateAll);
+      updateAll();
+      // Polling fallback for environments where scroll events are not dispatched
+      // (e.g. programmatic scroll). Keeps the arc in sync with the viewport.
+      setInterval(updateAll, 100);
     })();
   </script>
 </body>
