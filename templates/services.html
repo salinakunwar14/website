@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}Services — Saha Sansar{% endblock %}
 {% block description %}Healthcare marketing services from Saha Sansar: social media, content, branding, websites, Google visibility, campaigns and reporting for hospitals, labs, clinics and doctors.{% endblock %}
 {% block og_title %}Services — Saha Sansar{% endblock %}
@@ -9,8 +10,8 @@
 {% block content %}
 
 <section class="on-dark bg-brand">
-  <div class="page-wrap py-14 md:py-20">
-    <nav aria-label="Breadcrumb" class="mb-8">
+  <div class="page-wrap py-8 md:py-12">
+    <nav aria-label="Breadcrumb" class="mb-4">
       <ol class="flex items-center gap-2 text-sm text-white/75">
         <li><a href="{% url 'home' %}" class="transition-colors hover:text-lime">Home</a></li>
         <li aria-hidden="true">/</li>
@@ -19,20 +20,24 @@
     </nav>
     <div class="max-w-4xl">
       <h1 class="type-display text-[#F7F5F0]">Digital support built for healthcare teams</h1>
-      <p class="type-lead mt-6 max-w-2xl text-white/90">
+      <p class="type-lead mt-3 max-w-2xl text-white/90">
         We help hospitals, laboratories, clinics, and healthcare professionals communicate clearly online. Every service is planned with care, reviewed with you, and delivered with a clear scope.
       </p>
     </div>
   </div>
 </section>
 
-<section class="section-pad page-wrap">
-  <div class="divide-y divide-line border-y border-line">
+<section class="section-pad bg-white">
+  <div class="page-wrap">
+  <div class="grid grid-cols-3 gap-4">
     {% for service in services %}
-    <div class="row-link grid gap-2 py-5 md:grid-cols-12 md:gap-8">
-      <h2 class="row-label font-heading text-lg font-semibold text-[#2A4A66] md:col-span-4">{{ service.title }}</h2>
-      <p class="type-small max-w-2xl text-body md:col-span-8">{{ service.description }}</p>
-    </div>
+    <article class="overflow-hidden rounded-card border border-line bg-white">
+      <img src="{% static 'images/service-' %}{{ forloop.counter }}.jpg" alt="" loading="lazy" class="aspect-[4/3] w-full object-cover">
+      <div class="p-5">
+        <h2 class="font-heading text-lg font-semibold text-[#2A4A66]">{{ service.title }}</h2>
+        <p class="type-small mt-2 text-body">{{ service.description }}</p>
+      </div>
+    </article>
     {% endfor %}
   </div>
 
@@ -44,6 +49,7 @@
     <div class="md:col-span-4 md:justify-self-end">
       <a href="{% url 'home' %}#contact" class="btn btn-primary">Book a free call</a>
     </div>
+  </div>
   </div>
 </section>
 

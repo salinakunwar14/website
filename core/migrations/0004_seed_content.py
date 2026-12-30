@@ -15,10 +15,6 @@ SERVICES = [
         'Professional posters, brochures, banners, infographics, and consistent visual identity.',
     ),
     (
-        'Website Development',
-        'Responsive websites, service pages, contact forms, updates, maintenance, security, backups, and analytics.',
-    ),
-    (
         'Google & Local Visibility',
         'Google Business Profile setup and optimization, accurate information, and local search support.',
     ),
@@ -37,6 +33,10 @@ SERVICES = [
     (
         'Analytics & Reporting',
         'Monthly reporting on reach, engagement, website visits, enquiries, and practical recommendations.',
+    ),
+    (
+        'Podcast Production & Editing',
+        'Recording support, raw video and audio editing, clips, captions, thumbnails, and publishing for healthcare podcasts and interviews.',
     ),
 ]
 

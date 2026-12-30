@@ -170,7 +170,7 @@ The form also shows a CSRF token and a short consent line under the button.
 2. **Service list**: plain rows separated by lines, built from the `Service` model. Each row has the service title on the left and a short description on the right. There are no cards.
 3. **Closing call to action**: "Not sure what you need?" with a "Book a free call" button (goes to `/#contact`).
 
-Seeded services (9): Social Media Management, Healthcare Content Creation, Graphic Design & Branding, Website Development, Google & Local Visibility, Digital Campaigns, Doctor & Institution Profiles, Enquiry Tracking, Analytics & Reporting.
+Seeded services (9): Social Media Management, Healthcare Content Creation, Graphic Design & Branding, Google & Local Visibility, Digital Campaigns, Doctor & Institution Profiles, Enquiry Tracking, Analytics & Reporting, Podcast Production & Editing.
 
 ---
 

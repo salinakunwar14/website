@@ -5,35 +5,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}Saha Sansar | Healthcare Communications{% endblock %}</title>
-  <meta name="description" content="{% block description %}Saha Sansar is a creative healthcare marketing and communications agency in Pokhara, Nepal. We help hospitals, labs, clinics, and healthcare professionals build trust online.{% endblock %}">
+  <meta name="description" content="{% block description %}Saha Sansar is a healthcare communications agency in Pokhara, Nepal. We help hospitals, labs, clinics, and doctors get found in local search and keep patients informed.{% endblock %}">
   <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
   <meta name="theme-color" content="#0071B3">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Saha Sansar">
   <meta property="og:title" content="{% block og_title %}Saha Sansar | Healthcare Communications{% endblock %}">
-  <meta property="og:description" content="{% block og_description %}Saha Sansar is a creative healthcare marketing and communications agency in Pokhara, Nepal. We help hospitals, labs, clinics, and healthcare professionals build trust online.{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Saha Sansar is a healthcare communications agency in Pokhara, Nepal. We help hospitals, labs, clinics, and doctors get found in local search and keep patients informed.{% endblock %}">
   <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
   <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/og-image.jpg' %}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{% block twitter_title %}Saha Sansar | Healthcare Communications{% endblock %}">
-  <meta name="twitter:description" content="{% block twitter_description %}Saha Sansar is a creative healthcare marketing and communications agency in Pokhara, Nepal. We help hospitals, labs, clinics, and healthcare professionals build trust online.{% endblock %}">
+  <meta name="twitter:description" content="{% block twitter_description %}Saha Sansar is a healthcare communications agency in Pokhara, Nepal. We help hospitals, labs, clinics, and doctors get found in local search and keep patients informed.{% endblock %}">
   <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/og-image.jpg' %}">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'css/site.css' %}?v=20261244">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}?v=20261259">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
 
   <header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-line bg-white/95 backdrop-blur-md">
     <div class="page-wrap header-inner flex items-center justify-between">
-      <a href="{% url 'home' %}" class="flex shrink-0 items-center gap-3" aria-label="Saha Sansar home">
-        <img src="{% static 'images/logo.jpeg' %}" alt="" width="128" height="128" class="h-12 w-12 object-contain sm:h-14 sm:w-14">
+      <a href="{% url 'home' %}" class="flex shrink-0 items-center gap-4" aria-label="Saha Sansar home">
+        <img src="{% static 'images/logo.jpeg' %}" alt="" width="128" height="128" class="h-12 w-12 object-contain sm:h-14 sm:w-14" decoding="async">
         <span class="font-heading text-xl font-semibold leading-none text-brand sm:text-2xl">SAHA SANSAR</span>
       </a>
       <nav class="hidden items-center gap-8 whitespace-nowrap text-base font-medium text-body md:flex lg:gap-10" aria-label="Main">
@@ -59,14 +59,14 @@
 
   <main id="main" tabindex="-1" class="pt-20">{% block content %}{% endblock %}</main>
 
-  <footer class="on-dark mt-16 bg-brand text-on-brand">
+  <footer class="on-dark bg-brand text-on-brand">
     <div class="page-wrap grid gap-10 pb-10 pt-14 md:grid-cols-12">
       <div class="md:col-span-4">
         <a href="{% url 'home' %}" class="inline-flex items-center gap-3" aria-label="Saha Sansar home">
           <img src="{% static 'images/logo.jpeg' %}" alt="" width="128" height="128" loading="lazy" class="h-16 w-16 rounded-full bg-white object-contain p-1">
           <span class="font-heading text-xl font-semibold leading-none text-white sm:text-2xl">SAHA SANSAR</span>
         </a>
-        <p class="type-small mt-4 max-w-sm text-on-brand">A Pokhara-based healthcare communications agency helping hospitals, laboratories, clinics, and healthcare professionals build trust online.</p>
+        <p class="type-small mt-4 max-w-sm text-on-brand">A Pokhara-based healthcare communications agency helping hospitals, labs, clinics, and doctors get found in local search and keep patients informed.</p>
       </div>
       <div class="md:col-span-2">
         <h3 class="mb-4 text-sm font-semibold text-white">Explore</h3>
@@ -164,12 +164,13 @@
   </script>
   <script>
     (function () {
+      var revealSelector = '.reveal, .reveal-tilt, .reveal-scale, .reveal-left, .reveal-right, .reveal-clip, .reveal-flip, .reveal-blur, .reveal-zoom';
       if (!('IntersectionObserver' in window)) {
-        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
+        document.querySelectorAll(revealSelector).forEach(function (el) { el.classList.add('is-visible'); });
         return;
       }
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
+        document.querySelectorAll(revealSelector).forEach(function (el) { el.classList.add('is-visible'); });
         return;
       }
       var observer = new IntersectionObserver(function (entries) {
@@ -180,7 +181,7 @@
           }
         });
       }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
-      document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+      document.querySelectorAll(revealSelector).forEach(function (el) { observer.observe(el); });
     })();
   </script>
 </body>

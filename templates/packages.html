@@ -9,8 +9,8 @@
 {% block content %}
 
 <section class="on-dark bg-brand">
-  <div class="page-wrap py-14 md:py-20">
-    <nav aria-label="Breadcrumb" class="mb-8">
+  <div class="page-wrap py-8 md:py-12">
+    <nav aria-label="Breadcrumb" class="mb-4">
       <ol class="flex items-center gap-2 text-sm text-white/75">
         <li><a href="{% url 'home' %}" class="transition-colors hover:text-lime">Home</a></li>
         <li aria-hidden="true">/</li>
@@ -19,14 +19,15 @@
     </nav>
     <div class="max-w-4xl">
       <h1 class="type-display text-[#F7F5F0]">Simple packages, shaped around you</h1>
-      <p class="type-lead mt-6 max-w-2xl text-white/90">
+      <p class="type-lead mt-3 max-w-2xl text-white/90">
         Every healthcare organization is different. These three starting points show what we usually cover. Final pricing is coming soon, and we&rsquo;ll shape the scope, deliverables, and timeline around what you actually need.
       </p>
     </div>
   </div>
 </section>
 
-<section class="section-pad page-wrap">
+<section class="section-pad bg-white">
+  <div class="page-wrap">
   <div class="grid gap-10 md:grid-cols-3 md:gap-8">
     {% for pkg in packages %}
     <div class="package-col border-t-2 pt-6 {% if pkg.featured %}border-brand{% else %}border-line{% endif %}">
@@ -57,6 +58,7 @@
 
   <div class="mt-10 border-t border-line pt-5">
     <p class="type-small text-body"><span class="font-semibold text-brand-deep">Note:</span> Advertising budgets are handled separately and transparently. Final pricing depends on scope, channels, and deliverables agreed in writing.</p>
+  </div>
   </div>
 </section>
 
