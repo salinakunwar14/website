@@ -2,7 +2,7 @@ from django.shortcuts import redirect, render
 from django.urls import reverse
 
 from .forms import EnquiryForm
-from .models import Faq, Package, ProcessStep, Service, TeamRole
+from .models import Faq, Package, PackageComparison, ProcessStep, Service, TeamRole
 
 
 def home(request):
@@ -33,4 +33,5 @@ def services(request):
 def packages(request):
     return render(request, 'packages.html', {
         'packages': Package.objects.filter(is_active=True).prefetch_related('items'),
+        'comparison_rows': PackageComparison.objects.filter(is_active=True),
     })

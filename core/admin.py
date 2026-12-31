@@ -1,8 +1,8 @@
 from django.contrib import admin
 
 from .models import (
-    Enquiry, Faq, OrganizationType, Package, PackageItem, ProcessStep,
-    Service, TeamRole,
+    Enquiry, Faq, OrganizationType, Package, PackageComparison, PackageItem,
+    ProcessStep, Service, TeamRole,
 )
 
 
@@ -30,11 +30,24 @@ class PackageItemInline(admin.TabularInline):
 
 @admin.register(Package)
 class PackageAdmin(admin.ModelAdmin):
-    list_display = ('name', 'featured', 'sort_order', 'is_active')
+    list_display = ('name', 'featured', 'price', 'sort_order', 'is_active')
     list_editable = ('featured', 'sort_order', 'is_active')
     list_filter = ('is_active', 'featured')
-    search_fields = ('name', 'description')
+    search_fields = ('name', 'description', 'price')
     inlines = [PackageItemInline]
+    fieldsets = (
+        (None, {'fields': ('name', 'description', 'sort_order', 'is_active')}),
+        ('Highlight', {'fields': ('featured', 'badge', 'note')}),
+        ('Pricing', {'fields': ('price', 'price_period', 'price_note')}),
+    )
+
+
+@admin.register(PackageComparison)
+class PackageComparisonAdmin(admin.ModelAdmin):
+    list_display = ('feature', 'starter_included', 'growth_included', 'complete_included', 'sort_order', 'is_active')
+    list_editable = ('starter_included', 'growth_included', 'complete_included', 'sort_order', 'is_active')
+    list_filter = ('is_active',)
+    search_fields = ('feature',)
 
 
 @admin.register(PackageItem)

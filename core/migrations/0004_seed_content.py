@@ -38,6 +38,26 @@ SERVICES = [
         'Podcast Production & Editing',
         'Recording support, raw video and audio editing, clips, captions, thumbnails, and publishing for healthcare podcasts and interviews.',
     ),
+    (
+        'Boosting & Meta Ads',
+        'Meta and Google paid campaigns, ad setup, targeting, optimization, and reporting. Ad spend is paid directly to the platform.',
+    ),
+    (
+        'SEO (Search Engine Optimization)',
+        'Local and national SEO, Google Business Profile optimization, keywords, technical fixes, content, and reporting.',
+    ),
+    (
+        'Graphic Designing & Social Visuals',
+        'Social creatives, carousels, banners, ad creatives, and print adaptations.',
+    ),
+    (
+        'Video Editing (Reels, TikTok, YouTube)',
+        'Short-form reels, YouTube edits, captions, color correction, and motion graphics.',
+    ),
+    (
+        'Podcast Editing & Repurposing',
+        'Audio and video podcast editing, show notes, clips, and publishing support.',
+    ),
 ]
 
 PACKAGES = [

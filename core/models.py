@@ -33,14 +33,26 @@ class Package(models.Model):
     description = models.TextField()
     note = models.CharField(
         max_length=120, blank=True, default='The balanced choice',
-        help_text='Hand-written note shown on the card. Leave empty to hide the card as a featured one.',
+        help_text='Hand-written note shown on the featured column. Leave empty to hide it.',
+    )
+    badge = models.CharField(
+        max_length=60, blank=True, default='',
+        help_text='Short badge shown on the column, e.g. "Most popular". Leave empty to hide.',
+    )
+    price = models.CharField(
+        max_length=60, blank=True, default='',
+        help_text='Display price, e.g. "NPR 15,000". Leave empty to show "Pricing coming soon".',
+    )
+    price_period = models.CharField(
+        max_length=60, blank=True, default='per month',
+        help_text='Billing period shown next to the price, e.g. "per month".',
     )
     price_note = models.CharField(
         max_length=120, default='Pricing coming soon',
     )
     featured = models.BooleanField(
         default=False,
-        help_text='Featured packages get the dark card style.',
+        help_text='Featured packages get the highlighted column style.',
     )
     sort_order = models.PositiveIntegerField(default=0)
     is_active = models.BooleanField(default=True)
@@ -64,6 +76,23 @@ class PackageItem(models.Model):
 
     def __str__(self):
         return self.text
+
+
+class PackageComparison(models.Model):
+    feature = models.CharField(max_length=120)
+    starter_included = models.BooleanField(default=False)
+    growth_included = models.BooleanField(default=False)
+    complete_included = models.BooleanField(default=False)
+    sort_order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['sort_order', 'id']
+        verbose_name = 'package comparison row'
+        verbose_name_plural = 'package comparison rows'
+
+    def __str__(self):
+        return self.feature
 
 
 class TeamRole(models.Model):
