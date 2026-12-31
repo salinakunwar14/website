@@ -14,26 +14,55 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  .hero-bg {
+  .hero-bg-static {
     background-image: url("{% static 'images/sahasansarbackground.jpeg' %}?v=2");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     background-color: #f0f8fa;
   }
+  /* Skeleton shimmer while the hero background image loads */
+  .hero-bg-static::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, #e6f0f6 0%, #f5fafc 45%, #e6f0f6 90%);
+    background-size: 200% 100%;
+    animation: hero-shimmer 1.4s linear infinite;
+    transition: opacity 0.5s ease;
+  }
+  .hero-bg-static.is-loaded::before { opacity: 0; pointer-events: none; }
+  @keyframes hero-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
 </style>
 <section id="home" class="relative overflow-hidden" style="font-family:'Inter',sans-serif; min-height: 100vh;">
-  <div class="hero-bg absolute inset-0" aria-hidden="true"></div>
+  <div id="hero-bg" class="hero-bg-static absolute inset-0" aria-hidden="true"></div>
+  <script>
+    (function () {
+      var bg = document.getElementById('hero-bg');
+      if (!bg) return;
+      var img = new Image();
+      function done() { bg.classList.add('is-loaded'); }
+      img.onload = done;
+      img.onerror = done;
+      img.src = "{% static 'images/sahasansarbackground.jpeg' %}?v=2";
+    })();
+  </script>
 
   <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center" style="margin-top: 3rem;">
 
     <!-- Left Column: Content -->
     <div class="lg:col-span-7 space-y-6">
+      <!-- Accent bar -->
+      <span class="block h-1 w-12 rounded-full bg-[#69b345]" aria-hidden="true"></span>
+
       <!-- Headline -->
       <h1 class="text-3xl sm:text-4xl lg:text-5xl 2xl:text-6xl font-extrabold tracking-tight leading-[1.12] text-[#0d2d4e]">
         Digital growth solutions<br/>
-        for hospitals, labs,<br/>
-        clinics &amp; doctors.
+        <span class="text-[#1c6fb5]">for hospitals, labs,<br/>
+        clinics &amp; doctors.</span>
       </h1>
 
       <!-- Subtitle -->

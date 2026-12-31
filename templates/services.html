@@ -12,8 +12,8 @@
 <section class="py-4 md:py-6 bg-mist">
   <div class="page-wrap">
     <div class="max-w-xl">
-      <h1 class="type-h2 text-brand-deep reveal">Digital support built for healthcare teams</h1>
-      <p class="type-small mt-2 max-w-xl text-body reveal-left">
+      <h1 class="type-h2 text-brand-deep">Digital support built for healthcare teams</h1>
+      <p class="type-small mt-2 max-w-xl text-body">
         We help hospitals, laboratories, clinics, and healthcare professionals communicate clearly online. Every service is planned with care, reviewed with you, and delivered with a clear scope.
       </p>
     </div>
@@ -22,20 +22,22 @@
 
 <section class="section-pad bg-white">
   <div class="page-wrap">
-  <div class="grid grid-cols-3 gap-4 reveal-stagger">
+  <div class="grid grid-cols-3 gap-4">
     {% for service in services %}
-    <article class="group overflow-hidden rounded-card border border-line bg-white reveal img-zoom transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-rest">
+    <article class="group overflow-hidden rounded-card border border-line bg-white">
       {% cycle 'images/service-1.jpg' 'images/service-2.jpg' 'images/service-3.jpg' 'images/service-4.jpg' 'images/service-5.jpg' 'images/service-6.jpg' 'images/service-7.jpg' 'images/service-8.jpg' 'images/service-9.jpg' as service_img silent %}
-      <img src="{% static service_img %}" alt="" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-500">
+      <div class="service-media relative overflow-hidden">
+        <img src="{% static service_img %}" alt="" loading="lazy" class="aspect-[4/3] w-full object-cover">
+      </div>
       <div class="p-5">
-        <h2 class="font-heading text-lg font-semibold text-[#2A4A66] transition-colors duration-300 group-hover:text-brand-deep">{{ service.title }}</h2>
+        <h2 class="font-heading text-lg font-semibold text-[#2A4A66]">{{ service.title }}</h2>
         <p class="type-small mt-2 text-body">{{ service.description }}</p>
       </div>
     </article>
     {% endfor %}
   </div>
 
-  <div class="mt-8 grid items-center gap-6 border-t border-line pt-6 md:grid-cols-12 reveal">
+  <div class="mt-8 grid items-center gap-6 border-t border-line pt-6 md:grid-cols-12">
     <div class="md:col-span-8">
       <h2 class="type-h2 text-brand-deep">Not sure what you need?</h2>
       <p class="type-lead mt-4 max-w-2xl text-body">We can start with a conversation and recommend the right mix of services for your goals.</p>

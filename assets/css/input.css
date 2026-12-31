@@ -400,6 +400,72 @@
     50% { transform: scale(1.16) translate(-2%, -1.2%) rotate(0.7deg); opacity: 1; }
     100% { transform: scale(1.05) translate(0, 0) rotate(0deg); opacity: 0.5; }
   }
+
+  /* ---------- Page transition skeleton ---------- */
+  .page-skeleton {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #ffffff;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 200ms ease-out, visibility 200ms ease-out;
+  }
+  .page-skeleton.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .page-skeleton .sk {
+    position: relative;
+    overflow: hidden;
+    background: #edf3f8;
+    border-radius: 8px;
+  }
+  .page-skeleton .sk::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+    animation: page-skeleton-shimmer 1.3s linear infinite;
+  }
+  @keyframes page-skeleton-shimmer {
+    100% { transform: translateX(100%); }
+  }
+
+  /* ---------- Service card image skeleton ---------- */
+  .service-media {
+    background: linear-gradient(100deg, #e6f0f6 0%, #f5fafc 45%, #e6f0f6 90%);
+    background-size: 200% 100%;
+    animation: service-shimmer 1.4s linear infinite;
+  }
+  @keyframes service-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* ---------- Packages page skeleton ---------- */
+  .pkg-skeleton { display: none; }
+  .js .pkg-skeleton { display: block; }
+  .js .pkg-skeleton.is-loaded { display: none; }
+  .js .packages-content { opacity: 0; transition: opacity 200ms ease-out; }
+  .js .packages-content.is-loaded { opacity: 1; }
+  .pkg-skeleton .sk {
+    position: relative;
+    overflow: hidden;
+    background: #edf3f8;
+    border-radius: 8px;
+  }
+  .pkg-skeleton .sk::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+    animation: page-skeleton-shimmer 1.3s linear infinite;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

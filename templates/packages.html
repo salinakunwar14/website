@@ -21,6 +21,52 @@
 
 <section class="section-pad bg-white">
   <div class="page-wrap">
+
+  <!-- Skeleton shown while the packages page finishes loading -->
+  <div id="packages-skeleton" class="pkg-skeleton" aria-hidden="true">
+    <div class="grid gap-10 md:grid-cols-3 md:gap-8">
+      <div>
+        <div class="sk" style="height:4px;width:100%;border-radius:2px;margin-bottom:22px;"></div>
+        <div class="sk" style="height:16px;width:90px;margin-bottom:14px;"></div>
+        <div class="sk" style="height:28px;width:70%;margin-bottom:16px;"></div>
+        <div class="sk" style="height:14px;width:100%;margin-bottom:10px;"></div>
+        <div class="sk" style="height:14px;width:78%;margin-bottom:28px;"></div>
+        <div class="sk" style="height:14px;width:95%;margin-bottom:12px;"></div>
+        <div class="sk" style="height:14px;width:88%;margin-bottom:12px;"></div>
+        <div class="sk" style="height:14px;width:80%;"></div>
+      </div>
+      <div>
+        <div class="sk" style="height:4px;width:100%;border-radius:2px;margin-bottom:22px;"></div>
+        <div class="sk" style="height:16px;width:90px;margin-bottom:14px;"></div>
+        <div class="sk" style="height:28px;width:70%;margin-bottom:16px;"></div>
+        <div class="sk" style="height:14px;width:100%;margin-bottom:10px;"></div>
+        <div class="sk" style="height:14px;width:78%;margin-bottom:28px;"></div>
+        <div class="sk" style="height:14px;width:95%;margin-bottom:12px;"></div>
+        <div class="sk" style="height:14px;width:88%;margin-bottom:12px;"></div>
+        <div class="sk" style="height:14px;width:80%;"></div>
+      </div>
+      <div>
+        <div class="sk" style="height:4px;width:100%;border-radius:2px;margin-bottom:22px;"></div>
+        <div class="sk" style="height:16px;width:90px;margin-bottom:14px;"></div>
+        <div class="sk" style="height:28px;width:70%;margin-bottom:16px;"></div>
+        <div class="sk" style="height:14px;width:100%;margin-bottom:10px;"></div>
+        <div class="sk" style="height:14px;width:78%;margin-bottom:28px;"></div>
+        <div class="sk" style="height:14px;width:95%;margin-bottom:12px;"></div>
+        <div class="sk" style="height:14px;width:88%;margin-bottom:12px;"></div>
+        <div class="sk" style="height:14px;width:80%;"></div>
+      </div>
+    </div>
+    <div style="margin-top:56px;">
+      <div class="sk" style="height:30px;width:260px;margin-bottom:16px;"></div>
+      <div class="sk" style="height:14px;width:60%;margin-bottom:34px;"></div>
+      <div class="sk" style="height:14px;width:100%;margin-bottom:14px;"></div>
+      <div class="sk" style="height:14px;width:100%;margin-bottom:14px;"></div>
+      <div class="sk" style="height:14px;width:100%;margin-bottom:14px;"></div>
+      <div class="sk" style="height:14px;width:100%;"></div>
+    </div>
+  </div>
+
+  <div id="packages-content" class="packages-content">
   <div class="grid gap-10 md:grid-cols-3 md:gap-8 reveal-stagger">
     {% for pkg in packages %}
     <div class="package-col border-t-2 pt-6 {% if pkg.featured %}border-brand{% else %}border-line{% endif %} reveal">
@@ -192,6 +238,20 @@
     <p class="type-small text-body"><span class="font-semibold text-brand-deep">Note:</span> Advertising budgets are handled separately and transparently. Final pricing depends on scope, channels, and deliverables agreed in writing.</p>
   </div>
   </div>
+  </div>
 </section>
+
+<script>
+  (function () {
+    var skeleton = document.getElementById('packages-skeleton');
+    var content = document.getElementById('packages-content');
+    function done() {
+      if (skeleton) skeleton.classList.add('is-loaded');
+      if (content) content.classList.add('is-loaded');
+    }
+    if (document.readyState === 'complete') done();
+    else window.addEventListener('load', done);
+  })();
+</script>
 
 {% endblock %}

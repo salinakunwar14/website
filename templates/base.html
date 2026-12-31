@@ -30,6 +30,27 @@
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
 
+  <!-- Page loading skeleton (shown while the next page loads) -->
+  <div id="page-skeleton" class="page-skeleton" aria-hidden="true">
+    <div class="page-wrap" style="padding-top:28px;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div class="sk" style="width:52px;height:52px;border-radius:9999px;"></div>
+        <div class="sk" style="width:170px;height:20px;"></div>
+      </div>
+      <div style="margin-top:64px;max-width:640px;">
+        <div class="sk" style="height:34px;width:90%;margin-bottom:14px;"></div>
+        <div class="sk" style="height:34px;width:72%;margin-bottom:26px;"></div>
+        <div class="sk" style="height:16px;width:95%;margin-bottom:12px;"></div>
+        <div class="sk" style="height:16px;width:85%;margin-bottom:12px;"></div>
+        <div class="sk" style="height:16px;width:60%;margin-bottom:30px;"></div>
+        <div style="display:flex;gap:14px;">
+          <div class="sk" style="width:150px;height:46px;"></div>
+          <div class="sk" style="width:170px;height:46px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-line bg-white/95 backdrop-blur-md">
     <div class="page-wrap header-inner flex items-center justify-between">
       <a href="{% url 'home' %}" class="flex shrink-0 items-center gap-4" aria-label="Saha Sansar home">
@@ -233,6 +254,43 @@
       // Polling fallback for environments where scroll events are not dispatched
       // (e.g. programmatic scroll). Keeps the arc in sync with the viewport.
       setInterval(updateAll, 100);
+    })();
+  </script>
+  <script>
+    (function () {
+      var skeleton = document.getElementById('page-skeleton');
+      if (!skeleton) return;
+
+      function showSkeleton() {
+        skeleton.classList.add('is-active');
+      }
+      function hideSkeleton() {
+        skeleton.classList.remove('is-active');
+      }
+
+      window.addEventListener('pageshow', hideSkeleton);
+
+      document.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var link = e.target.closest ? e.target.closest('a[href]') : null;
+        if (!link) return;
+        if (link.target && link.target !== '_self') return;
+        if (link.hasAttribute('download')) return;
+        var url;
+        try { url = new URL(link.href, location.href); } catch (err) { return; }
+        if (url.origin !== location.origin) return;
+        if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+        if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
+        if (url.href === location.href) return;
+        showSkeleton();
+      });
+
+      document.addEventListener('submit', function (e) {
+        if (e.defaultPrevented) return;
+        var form = e.target;
+        if (form && form.target && form.target !== '_self') return;
+        showSkeleton();
+      });
     })();
   </script>
 </body>
