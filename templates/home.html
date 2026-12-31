@@ -10,36 +10,54 @@
 {% block content %}
 
 <!-- HERO -->
-<section id="home" class="on-dark relative overflow-hidden bg-brand-deep">
-  <!-- Background photo -->
-  <div class="absolute inset-0 z-0" aria-hidden="true">
-    <img src="{% static 'images/hero-bg.webp' %}" alt="" width="1392" height="752" loading="eager" class="h-full w-full object-cover hero-bg" style="filter:brightness(0.7); transform-origin:center;">
-    <div class="absolute inset-0" style="background-color:rgba(11,58,99,0.55);"></div>
-  </div>
-  <div class="page-wrap relative z-10 py-16 md:py-24 reveal-stagger">
-    <div class="max-w-3xl">
-      <h1 class="type-display leading-[1.05] text-white reveal" style="text-shadow:0 2px 12px rgba(0,0,0,0.6);">Digital communication for hospitals, labs, clinics &amp; doctors.</h1>
-      <p class="type-lead mt-5 max-w-2xl text-white/90 reveal-left" style="text-shadow:0 1px 8px rgba(0,0,0,0.5);">
-        <span class="font-semibold text-white">Saha Sansar</span> helps hospitals, labs and clinics in Pokhara show up in local search and keep patients informed.
-      </p>
-      <div class="mt-5 flex flex-wrap gap-2 reveal-right">
-        <span class="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium text-white">Medical branding</span>
-        <span class="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium text-white">Google Business Profiles</span>
-        <span class="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium text-white">Healthcare websites</span>
-        <span class="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium text-white">Social content</span>
-      </div>
-      <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6 reveal">
-        <a href="{% url 'services' %}" class="btn btn-light w-full sm:w-auto">Explore services &rarr;</a>
-        <a href="#contact" class="text-sm font-semibold text-leaf underline decoration-leaf/60 underline-offset-4 transition-colors hover:decoration-leaf" style="text-shadow:0 1px 6px rgba(0,0,0,0.7)">Free 15-min call &middot; Google listing review</a>
-      </div>
-    </div>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  .hero-bg {
+    background-image: url("{% static 'images/sahasansarbackground.jpeg' %}?v=2");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #f0f8fa;
+  }
+</style>
+<section id="home" class="relative overflow-hidden" style="font-family:'Inter',sans-serif; min-height: 100vh;">
+  <div class="hero-bg absolute inset-0" aria-hidden="true"></div>
 
-    <div class="mt-10 border-t border-white/20 pt-6 reveal-scale">
-      <ul class="grid gap-3 sm:grid-cols-3">
-        <li class="flex items-center gap-2 text-sm font-medium text-white/90"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-lime" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>Clinical claims reviewed before anything goes live</li>
-        <li class="flex items-center gap-2 text-sm font-medium text-white/90"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-lime" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>Local Google Business &amp; patient-search visibility</li>
-        <li class="flex items-center gap-2 text-sm font-medium text-white/90"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-lime" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>Monthly report: reach, enquiries, next steps</li>
-      </ul>
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center" style="margin-top: 3rem;">
+
+    <!-- Left Column: Content -->
+    <div class="lg:col-span-7 space-y-6">
+      <!-- Headline -->
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl 2xl:text-6xl font-extrabold tracking-tight leading-[1.12] text-[#0d2d4e]">
+        Digital growth solutions<br/>
+        for hospitals, labs,<br/>
+        clinics &amp; doctors.
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="text-sm sm:text-base lg:text-lg 2xl:text-xl text-slate-600 max-w-xl leading-relaxed">
+        Saha Sansar is a Pokhara-based communications team. We help hospitals, labs, clinics and doctors get found on Google Search and Google Maps, and keep patients informed.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="pt-3 flex flex-wrap items-start gap-4">
+        <a href="{% url 'services' %}" class="inline-flex items-center gap-2 rounded-md bg-[#236bb0] hover:bg-[#1b5690] text-white font-semibold text-sm px-6 py-3.5 shadow-md shadow-blue-900/15 transition">
+          Explore Services
+          <span>&rarr;</span>
+        </a>
+
+        <div class="flex flex-col gap-1.5">
+          <a href="#contact" class="inline-flex items-center gap-2 rounded-md bg-white hover:bg-slate-50 border border-slate-200 text-[#0f2c4c] font-semibold text-sm px-5 py-3.5 shadow-sm transition">
+            <svg class="w-4 h-4 text-[#0f2c4c]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+            </svg>
+            Book an Appointment
+          </a>
+          <span class="text-[11px] text-slate-500 pl-1">Includes a Google listing review</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
